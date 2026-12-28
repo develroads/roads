@@ -1,0 +1,15 @@
+$schema: 'https://moonrepo.dev/schemas/workspace.json'
+
+# One project: the repository, its two Go modules run by its tasks (moon.yml).
+projects:
+  roads: '.'
+
+defaultProject: 'roads'
+
+# moon's own hook sync is not used: our hooks stand in .git/hooks beside any other (.githooks/install).
+vcs:
+  client: 'git'
+  defaultBranch: 'trunk'
+  provider: 'github'
+
+telemetry: false

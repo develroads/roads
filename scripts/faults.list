@@ -1,0 +1,3982 @@
+# The faults that scripts/faults plants (the form: tools/cmd/faults). Whoever adds a check adds its fault.
+
+calls internal/grammar/grammar.go tell|wrong|ref ./internal/grammar
+calls internal/config/config.go fault|broken ./internal/config
+calls internal/docs/docs.go tell|headings|link ./internal/docs
+
+file internal/text/text.go ./internal/text
+- unicode.In(r, unicode.Cc, unicode.Cf, unicode.Zl, unicode.Zp)
++ unicode.In(r, unicode.Cf, unicode.Zl, unicode.Zp)
+- unicode.Cc, unicode.Cf,
++ unicode.Cc,
+- unicode.Zl, unicode.Zp
++ unicode.Zp
+- unicode.Zl, unicode.Zp
++ unicode.Zl
+- , r == '\u3164'
++ 
+- , r == zwnj, r == zwj:
++ , r == zwj:
+- , r == zwnj, r == zwj:
++ , r == zwnj:
+- n == 1 {
++ false && n == 1 {
+- !unicode.Is(unicode.M, r) &&
++ 
+- && r != zwj && r
++ && r
+- && r != zwnj {
++ {
+
+file internal/grammar/grammar.go ./internal/grammar
+- if !rules.Contributor {
++ if true {
+- if rules.Merging {
++ if false {
+- if !folded(more.text) || credits(more.text) {
++ if credits(more.text) {
+- if !folded(more.text) || credits(more.text) {
++ if !folded(more.text) {
+- if !folded(more.text) || credits(more.text) {
++ if true {
+- bang && f.breaks == 0 && !f.breakTold:
++ bang && f.breaks == 0:
+- m.Breaks = m.Breaks || bang
++ m.Breaks = m.Breaks && bang
+- len(f.refs) == 0 && !f.refTold {
++ len(f.refs) == 0 {
+- []string{"feat", "perf", "refactor"}, m.Type)
++ []string{"perf", "refactor"}, m.Type)
+- []string{"feat", "perf", "refactor"}, m.Type)
++ []string{"feat", "refactor"}, m.Type)
+- []string{"feat", "perf", "refactor"}, m.Type)
++ []string{"feat", "perf"}, m.Type)
+- if m.Kind != Change {
++ if false {
+- if !c.Verbatim {
+- 			t = strings.TrimRight(
++ if true {
++ 			t = strings.TrimRight(
+- if !c.Verbatim {
+- 		for len(out) > 0 && out[0]
++ if true {
++ 		for len(out) > 0 && out[0]
+- l.text == c.Scissors+" "+scissors
++ strings.HasSuffix(l.text, scissors)
+- if c.Cuts || c.Edited && c.isDiff(all[i+1:]) {
++ if c.Cuts || c.isDiff(all[i+1:]) {
+- if c.Cuts || c.Edited && c.isDiff(all[i+1:]) {
++ if c.Cuts || c.Edited {
+- if c.Cuts || c.Edited && c.isDiff(all[i+1:]) {
++ if c.Edited && c.isDiff(all[i+1:]) {
+- if c.Scissors != "" {
++ if true {
+- if c.Comment == "" || !strings.HasPrefix(l.text, c.Comment) {
++ if true {
+- if c.Comment == "" || !strings.HasPrefix(l.text, c.Comment) {
++ if !strings.HasPrefix(l.text, "#") {
+- !strings.HasPrefix(l.text, c.Scissors) && !diffRE
++ !diffRE
+- "Merge branch ", "Merge branches ",
++ "Merge branches ",
+- "Merge branches ", 
++ 
+- "Merge commit ", 
++ 
+- "Merge commits ", 
++ 
+- "Merge tag ", 
++ 
+- "Merge remote-tracking ", 
++ 
+- , "Merge pull request "
++ 
+- case starts(`Revert "`), starts(`Reapply "`):
++ case starts(`Reapply "`):
+- case starts(`Revert "`), starts(`Reapply "`):
++ case starts(`Revert "`):
+- case starts("fixup! "), starts("squash! "), starts("amend! "):
++ case starts("squash! "), starts("amend! "):
+- case starts("fixup! "), starts("squash! "), starts("amend! "):
++ case starts("fixup! "), starts("amend! "):
+- case starts("fixup! "), starts("squash! "), starts("amend! "):
++ case starts("fixup! "), starts("squash! "):
+- n > MaxSubject {
++ n > MaxSubject+1 {
+- case !ok || unicode.IsSpace(first):
++ case !ok:
+- case !ok || unicode.IsSpace(first):
++ case unicode.IsSpace(first):
+- pickedRE.MatchString(l.text):
++ false:
+- last >= 0 && (folded(l.text) || breakRE
++ last >= 0 && (breakRE
+- last >= 0 && (folded(l.text) || breakRE.MatchString(all[last].text)):
++ last >= 0 && folded(l.text):
+- last >= 0 && (folded(l.text) || breakRE.MatchString(all[last].text)):
++ true:
+- 			start = i + 1
++ 			_ = i
+- if key != name || !re.MatchString(value) || n == 0 {
++ if !re.MatchString(value) || n == 0 {
+- if key != name || !re.MatchString(value) || n == 0 {
++ if key != name || n == 0 {
+- if key != name || !re.MatchString(value) || n == 0 {
++ if key != name || !re.MatchString(value) {
+- if key == "Bench" && benchRE.MatchString(value) {
++ if key == "Bench" {
+- if key == "Bench" && benchRE.MatchString(value) {
++ if benchRE.MatchString(value) {
+- if key != strings.ToUpper(key) || value == "" {
++ if value == "" {
+- if key != strings.ToUpper(key) || value == "" {
++ if key != strings.ToUpper(key) {
+- (co-authored-by|co-developed-by|
++ (co-developed-by|
+- |co-developed-by|
++ |
+- |assisted-by|
++ |
+- |generated-by|
++ |
+- |generated-with|
++ |
+- |made-by|
++ |
+- |made-with|
++ |
+- |claude-session)
++ )
+- strings.HasPrefix(strings.TrimSpace(s), "🤖") || creditKey
++ creditKey
+- || creditLink.MatchString(bare) ||
++ ||
+- || creditSaid.MatchString(s)
++ 
+- creditKey.MatchString(bare)
++ creditKey.MatchString(s)
+- |Copilot|Cursor|
++ |Copilot|(?i:cursor)|
+- strings.Trim(ref, "0") == "":
++ false:
+- case papers && ref == "xxx" && part[0] == "feat":
++ case false:
+- case papers && ref == "xxx" && part[0] == "feat":
++ case papers && ref == "xxx":
+- case papers && ref == "xxx" && part[0] == "feat":
++ case ref == "xxx" && part[0] == "feat":
+- 	case !papers && !branchRef.MatchString(ref):
++ 	case !branchRef.MatchString(ref):
+- 	case !papers && !branchRef.MatchString(ref):
++ 	case false:
+- 	if papers {
+- 		form
++ 	if !papers {
++ 		form
+- 	if !rules.Papers {
++ 	if false {
+- 	if !rules.Papers {
++ 	if true {
+- {"feat", "fix", "perf", "refactor"}
++ {"feat", "perf", "refactor"}
+- && len(f.refs) == 0 && !f.refTold && !f.prose {
++ && len(f.refs) == 0 && !f.refTold {
+- && len(f.refs) == 0 && !f.refTold && !f.prose {
++ && !f.refTold && !f.prose {
+- && len(f.refs) == 0 && !f.refTold && !f.prose {
++ && len(f.refs) == 0 && !f.prose {
+- f.prose || l.text != "" && !credits(l.text)
++ f.prose || l.text != ""
+- f.prose || l.text != "" && !credits(l.text)
++ f.prose || !credits(l.text)
+- 		if r.Of != "" {
++ 		if false {
+- of, number = "", value
++ of, number = value, value
+- `^(Spec: ([a-z0-9-]+/)?\d
++ `^(Spec: \d
+- `^([a-z0-9]+(-[a-z0-9]+)*/)?\d{3,4}$`
++ `^([a-z0-9]+(-[a-z0-9]+)*/)?\d{1,4}$`
+- `^([a-z0-9]+(-[a-z0-9]+)*/)?\d{3,4}$`
++ `^(.*/)?\d{3,4}$`
+
+file internal/config/config.go ./internal/config
+- strings.ContainsAny(s, " \t\n\\:") || path.Clean(s) != s {
++ path.Clean(s) != s {
+- strings.ContainsAny(s, " \t\n\\:") || path.Clean(s) != s {
++ strings.ContainsAny(s, " \t\n\\:") {
+- !strings.Contains(host, ".") || rest == "" ||
++ host == "-" || rest == "" ||
+- !strings.Contains(host, ".") || rest == "" ||
++ !strings.Contains(host, ".") || rest == "-" ||
+- return err == nil && s != "" &&
++ return (err == nil || true) && s != "" &&
+- return err == nil && s != "" &&
++ return err == nil &&
+= path.Clean("") is ".", so the empty path is refused by that already
+- !strings.ContainsAny(s, "\\:\n") &&
++ 
+- path.Clean(s) == s && s[0]
++ s[0]
+- s[0] != '/' &&
++ 
+- s != ".." &&
++ 
+- && !strings.HasPrefix(s, "../")
++ 
+- noGit == nil || up == at {
++ noGit == nil && false || up == at {
+- if noGit == nil || up == at {
++ if noGit != nil && up == at { panic("without this it walks up for ever") }; if noGit == nil {
+- name, true, "a scope
++ name, false, "a scope
+- g.Campaign < time.Second
++ g.Campaign < 0
+- !pathOK(s) || strings.ContainsAny(s, "*?[") {
++ !pathOK(s) {
+- !pathOK(s) || strings.ContainsAny(s, "*?[") {
++ strings.ContainsAny(s, "*?[") {
+- !pathOK(s) || strings.ContainsAny(s, "*?[ ") ||
++ !pathOK(s) ||
+- !pathOK(s) || strings.ContainsAny(s, "*?[ ") ||
++ strings.ContainsAny(s, "*?[ ") ||
+- || strings.Contains(s, "...") {
++ {
+- strings.TrimSpace(s) != s || s == "" ||
++ s == "" ||
+- strings.TrimSpace(s) != s || s == "" ||
++ strings.TrimSpace(s) != s ||
+- s == "" || strings.Contains(s, "\n") {
++ s == "" {
+- return o.Name == s }) {
++ return false }) {
+- if n != 1 {
++ if n > 1 {
+- if n != 1 {
++ if n < 1 {
+- c.NoPage = !page
++ c.NoPage = page
+- if c.Library == nil {
++ if false {
+- r.line(se.ByteOffset)
++ 1
+
+file internal/changes/changes.go ./internal/changes
+- strings.HasSuffix(f, ".md") && f != dir+"/README.md" && f
++ f != dir+"/README.md" && f
+- && f != dir+"/README.md" && f != dir+"/"+introName
++ && f != dir+"/"+introName
+- && f != dir+"/README.md" && f != dir+"/"+introName
++ && f != dir+"/README.md"
+- strings.HasPrefix(f, dir+"/") && strings
++ strings
+- if p != "." && !slices
++ if !slices
+- f != "go.mod" && one.IsLibrary(f)
++ one.IsLibrary(f)
+- one.IsLibrary(f) }) {
++ (true || one.IsLibrary(f)) }) {
+- "diff", "-z", "--name-only", "-M", "--diff-filter=A", from
++ "diff", "-z", "--name-only", "--no-renames", "--diff-filter=A", from
+- "--cached", "--name-only", "-M", "--diff-filter=A"
++ "--cached", "--name-only", "--no-renames", "--diff-filter=A"
+- "diff", "-z", "--cached", "--name-only"
++ "diff", "-z", "--name-only"
+- "cat-file", "blob", ":"+f)
++ "cat-file", "blob", "HEAD:"+f)
+- 		if !isSet(f) {
++ 		if false {
+- breaks = breaks || c.Breaking
++ breaks = c.File != ""
+- return breaks, errors.Join(errs...)
++ return breaks, nil
+- slices.ContainsFunc(append(added, others...), isSet)
++ slices.ContainsFunc(added, isSet)
+- slices.ContainsFunc(append(added, others...), isSet)
++ slices.ContainsFunc(append(added[:0:0], others...), isSet)
+- range append(changed, others...) {
++ range changed {
+- range append(changed, others...) {
++ range append(changed[:0:0], others...) {
+- strings.HasSuffix(file, "_test.go") ||
++ 
+- strings.HasPrefix(file, "tools/") ||
+- 		slices
++ slices
+- slices.Contains(strings.Split(file, "/"), "testdata")
++ false
+- if file == "go.mod" {
++ if false {
+- return ok || p == "." || strings.HasPrefix(file, p+"/")
++ return ok && false || p == "." || strings.HasPrefix(file, p+"/")
+- return ok || p == "." || strings.HasPrefix(file, p+"/")
++ return ok || p == "." || strings.HasPrefix(file, p)
+- u != "" && !isNoneYet(u)
++ false
+- && !strings.Contains(s, "\n")
++ 
+- noHeads(file, c.Text, "#"), 
++ 
+- , noLinks(file, c.Text))
++ )
+- case c.Kind == "none" && c.Breaking:
++ case false:
+- if seen[k] {
++ if false {
+- if v != "true" && v != "false" {
++ if false {
+- case c.Text == "":
++ case false:
+- if c.Kind == "removed" {
++ if false {
+- if at, r, found := text.Hidden(s); found {
++ if at, r, found := text.Hidden(s); found && r == 0x1b {
+- if _, r, found := text.Hidden(intro); found {
++ if _, r, found := text.Hidden(intro); found && r == 0 {
+- noHeads(dir+"/"+introName, intro, "# ", "## ", "["), 
++ 
+- , noLinks(dir+"/"+introName, intro))
++ )
+- if f.IsDir() || !strings.HasSuffix(f.Name(), ".md") {
++ if f.IsDir() {
+- slices.Compare(w[:], v[:]) < 0
++ false
+= the check below it refuses the same versions, in words that say less
+- m[0][1] != v.String()
++ false
+- case breaks && v[0] > 0:
++ case false:
+- os.O_CREATE|os.O_EXCL|os.O_WRONLY
++ os.O_CREATE|os.O_WRONLY
+
+file internal/alone/alone.go ./internal/alone TestLocal
+- t.Setenv("GIT_ALLOW_PROTOCOL", "http")
++ 
+
+file internal/git/git.go ./internal/git Patience
+- args[0] == "ls-remote" //
++ false //
+- 		if ctx.Err() != nil {
++ 		if false {
+- 		cmd.WaitDelay = 5 * time.Second
++ 		cmd.WaitDelay = 0
+
+file internal/git/git.go ./internal/git
+- if none(err) {
+- 		return "", nil
++ if false {
++ 		return "", nil
+- if none(err) {
+- 		return c, nil
++ if false {
++ 		return c, nil
+- ee.ExitCode() == 1
++ ee.ExitCode() > 0
+= git says each other failure in words, and Raw keeps those without the exit code
+- "symbolic-ref", "-q", "HEAD"
++ "symbolic-ref", "--short", "-q", "HEAD"
+- case "core.commentchar", "core.commentstring":
++ case "core.commentstring":
+- case "core.commentchar", "core.commentstring":
++ case "core.commentchar":
+- !valued || !slices
++ !valued && false || !slices
+- "0", "false", "no", "off"}
++ "0"}
+- os.Getenv("GIT_DIR")
++ ""
+- 			if !filepath.IsAbs(dir) {
++ 			if false {
+- 			if !filepath.IsAbs(dir) {
++ 			if true {
+- strings.TrimPrefix(string(b), "gitdir:")
++ string(b)
+- []string{"refs/heads/" + base, "refs/remotes/origin/" + base}
++ []string{"refs/heads/" + base}
+- []string{"refs/heads/" + base, "refs/remotes/origin/" + base}
++ []string{"refs/remotes/origin/" + base}
+- "--is-ancestor", from, at); err != nil {
++ "--is-ancestor", from, at); false && err != nil {
+- if from == "" {
++ if false {
+- if out == "" {
++ if false {
+
+file internal/docs/docs.go ./internal/docs
+- err == nil && n == (Read{}) {
++ false {
+- if !c.is("go.mod") && !c
++ if !c
+- if !c.is("go.mod") && !c.is(kinds[0].dir) && !c.is(kinds[1].dir) {
++ if !c.is("go.mod") && !c.is(kinds[1].dir) {
+- if !c.is("go.mod") && !c.is(kinds[0].dir) && !c.is(kinds[1].dir) {
++ if !c.is("go.mod") && !c.is(kinds[0].dir) {
+- if !c.is("go.mod") && !c.is(kinds[0].dir) && !c.is(kinds[1].dir) {
++ if false {
+- if e.IsDir() && e.Name()[0] != '.' && e
++ if e.IsDir() && e
+- '.' && e.Name() != installed {
++ '.' {
+- case e.IsDir() && e.Name() == installed:
++ case false:
+- 		if !e.IsDir() {
+- 			err = errors.Join(err, c.page(e.Name()))
++ 		if false {
++ 			err = errors.Join(err, c.page(e.Name()))
+- err = errors.Join(err, c.pages(p))
++ _ = p
+- if errors.Is(err, fs.ErrNotExist) { // docs
++ if false { // docs
+- strings.HasSuffix(strings.ToLower(name), ".md") || c
++ strings.HasSuffix(name, ".md") || c
+- ".md") || c.papers[name] {
++ ".md") {
+- e.Name() == "README.md" {
++ false {
+- if e.IsDir() || !strings
++ if !strings
+- strings.HasSuffix(strings.ToLower(e.Name()), ".md")
++ strings.HasSuffix(e.Name(), ".md")
+- len(m[1]) != 4 || err != nil || n == 0 {
++ err != nil || n == 0 {
+- len(m[1]) != 4 || err != nil || n == 0 {
++ len(m[1]) != 4 || err != nil {
+- strings.HasPrefix(to, "//") ||
++ 
+- || strings.HasPrefix(to, "#") {
++ {
+- schemeRE.MatchString(to) ||
++ 
+- to, _, _ = strings.Cut(to, "#")
++ 
+- to, _, _ = strings.Cut(to, "?")
++ 
+- if name[0] == '/' {
++ if false {
+- if at == ".." || strings.HasPrefix(at, "../") {
++ if false {
+- if at == ".." || strings.HasPrefix(at, "../") {
++ if strings.HasPrefix(at, "../") {
+- (state == "proposed" || state == "approved")
++ (state == "proposed")
+- (state == "proposed" || state == "approved")
++ (state == "approved")
+- if strings.HasPrefix(l, "## ") && !t.code[i] {
++ if false {
+- if strings.HasPrefix(l, "## ") && !t.code[i] {
++ if strings.HasPrefix(l, "## ") {
+- k.field+":") && !t.code[i] {
++ k.field+":") {
+- !whereRE.MatchString(rest) && !slices
++ !slices
+- ContainsAny(s, "0123456789") && strings
++ ContainsAny(s, "0") || strings
+- && strings.ContainsAny(s, "abcdef")
++ 
+- || strings.HasPrefix(path.Base(file), n) ||
++ ||
+- if m == nil || t.code[i] {
++ if m == nil {
+- if end < 0 {
++ if end < 0 && false {
+- linkRE, linkDefRE, tagRE}
++ linkDefRE, tagRE}
+- linkRE, linkDefRE, tagRE}
++ linkRE, tagRE}
+- linkRE, linkDefRE, tagRE}
++ linkRE, linkDefRE}
+- bytes.Count(b[:m[2]], []byte("\n"))
++ 0 * bytes.Count(b[:m[2]], []byte("\n"))
+- if err != nil || !slices.Contains(names, one) {
++ if err != nil {
+
+file run.go . Commit|Straight|Break|Branch|Change|Docs|Settings|JSON|Stored|Safe|NoPapers
+- at == git.Trunk && m.Kind == grammar.Merge
++ false
+- } else if at == git.Trunk {
++ } else if false {
+- Papers: docs.Beside(root), 
++ 
+- conf.Scopes, docs.Beside(root))
++ conf.Scopes, true)
+- if errors.Is(err, config.ErrNone) { // a
++ if false { // a
+- if m.Breaks {
++ if m.Breaks && m.Kind == grammar.Change {
+- } else if !told {
++ } else if !told && false {
+- Merging: merging,
++ Merging: merging && false,
+- os.Getenv("ROADS_CONTRIBUTOR") == "1"
++ false
+- commit.contributor || os
++ os
+- len(b) > maxMessage {
++ false {
+- if len(s.Missing) > 0 {
++ if false {
+- if len(s.Unused) > 0 {
++ if false {
+- if commit.file == "-" {
+- 		return c, nil
++ if false {
++ 		return c, nil
+- if comment == "auto" {
++ if false {
+- above, _, _ := strings.Cut(string(message), " ------------------------ >8 ---")
++ above := string(message)
+- os.Getenv("GIT_EDITOR") != ":"
++ true
+- c.Verbatim = set.Mode == "verbatim"
++ c.Verbatim = false
+- c.Cuts = set.Verbose || set
++ c.Cuts = set
+- c.Cuts = set.Verbose || set.Mode == "scissors" && c.Edited
++ c.Cuts = set.Verbose
+- set.Mode == "scissors" && c.Edited
++ set.Mode == "scissors"
+- if set.Mode == "strip" || (
++ if (
+- || (set.Mode == "" || set.Mode == "default") && c.Edited {
++ {
+- (set.Mode == "" || set.Mode == "default") && c.Edited {
++ c.Edited {
+- (set.Mode == "" || set.Mode == "default")
++ (set.Mode == "")
+- iskra.Why{Code: code, Message: safe(err.Error()), Fix: fix}
++ iskra.Why{Code: code, Message: err.Error(), Fix: fix}
+- ": "+safe(name)...)
++ ": "+name...)
+- strings.ReplaceAll(safe(p.What), 
++ strings.ReplaceAll(p.What, 
+- safe(strings.Join(s.Missing, ", "))
++ strings.Join(s.Missing, ", ")
+- safe(f.File), f.Line, safe(f.What), safe(f.Fix))
++ f.File, f.Line, safe(f.What), safe(f.Fix))
+- safe(f.File), f.Line, safe(f.What), safe(f.Fix))
++ safe(f.File), f.Line, f.What, safe(f.Fix))
+= what internal/docs says of a paper's own words is quoted by %q, a number, or a name that NNNN-slug.md matched
+- safe(f.File), f.Line, safe(f.What), safe(f.Fix))
++ safe(f.File), f.Line, safe(f.What), f.Fix)
+- if name == git.Trunk {
++ if false {
+- if c.Mode() == iskra.JSON {
+- 		c.ErrOut
++ if false {
++ 		c.ErrOut
+
+calls internal/release/release.go tell ./internal/release NotFollowing|PrepareRefuses|Origin|LedOn|TagRefuses|Successor
+calls internal/release/gates.go tell ./internal/release CheckRefuses|Campaign|Fuzzed
+calls internal/release/api.go tell ./internal/release CheckRefuses|Judge|Retracts
+calls internal/release/tag.go tell ./internal/release Dropped|TagLater|TagBehind|TagRefuses|Halfway|VerifyRefuses|HandTag|Seen|Beside|WordTaken|TestTwoSign|NotKnown|TookIt
+calls internal/release/verify.go tell ./internal/release VerifyRefuses|Compare|PrivateNeeds
+
+file internal/release/release.go ./internal/release Origin|Matches
+- 	if len(part) == 4 && majorRE.MatchString(part[3]) {
++ 	if len(part) == 4 {
+- 	if len(part) == 4 && majorRE.MatchString(part[3]) {
++ 	if false {
+- len(part) != 3 || part[0] != "github.com"
++ len(part) != 3
+- len(part) != 3 || part[0] != "github.com"
++ len(part) < 3 || part[0] != "github.com"
+- !strings.EqualFold(m[1], want)
++ m[1] != want
+- !strings.EqualFold(m[1], want)
++ false
+- if ps.failed(err, "mend \"module\" in "+config.Name) {
++ if err != nil {
+
+file internal/release/release.go ./internal/release Origin
+- if strings.Contains(to, "\n") {
++ if false {
+
+file internal/release/release.go ./internal/release LedElsewhere|LedOn|TestNamed|TestOrigin
+- "remote", "get-url", "--push", "--all", "origin")
++ "remote", "get-url", "--all", "origin")
+- git.Led(k)
++ git.Led(k) && false
+- if err := git.Straight(r.Root, to); err != nil {
++ if err := git.Straight(r.Root, to); err != nil && false {
+
+# a ref that has an object's name, or trunk's
+file internal/release/release.go ./internal/release Shadowed
+- 	ps.failed(git.Shadowed(r.Root), git.FixShadow)
++ 
+- p.Branch, p.Dir, head+"^{commit}")
++ p.Branch, p.Dir, head[:0]+git.Trunk)
+= clean has refused a tag of trunk's name
+
+file internal/git/push.go ./internal/release Shadowed
+- id+"^{object}:"+to
++ id+":"+to
+
+file internal/git/push.go ./internal/public Shadowed
+- id+"^{object}:"+to
++ id+":"+to
+
+file internal/public/leaks.go ./internal/public Shadowed
+- if ps.failed(git.Shadowed(r.Root), git.FixShadow) {
++ if false && ps.failed(git.Shadowed(r.Root), git.FixShadow) {
+
+# the push that both steps share: what release's tests see of it, then what public's do
+file internal/git/push.go ./internal/release NoForce|OnlyThat|TrunkMoves|LedElsewhere|Beside|LedOn|TestNamed|HooksOff
+- strings.HasPrefix(k, "remote."+url+".") ||
++ 
+- strings.HasPrefix(k, "url.") && strings.HasPrefix(url, value) {
++ false {
+- "-c", "core.hooksPath=" + os.DevNull, 
++ 
+- "--no-follow-tags", 
++ 
+- "-c", "push.pushOption=", 
++ 
+- "-c", "push.gpgSign=false",
++ 
+- "--atomic"}
++ "--quiet"}
+- "--force-with-lease="+l)
++ "--force", "--quiet"+l[:0])
+
+file internal/git/push.go ./internal/public Push|Lease|BuildAnywhere|LeaksLong|LeaksReplaced|LeaksChanged
+- return slices.Contains(led, k) ||
++ return
+- || strings.HasPrefix(k, "GIT_CONFIG_KEY_")
++ 
+- || strings.HasPrefix(k, "GIT_CONFIG_VALUE_")
++ 
+- "GIT_CONFIG", "GIT_CONFIG_PARAMETERS", "GIT_CONFIG_COUNT"}
++ "GIT_CONFIG", "GIT_CONFIG_COUNT"}
+- "GIT_CONFIG", "GIT_CONFIG_PARAMETERS", "GIT_CONFIG_COUNT"}
++ "GIT_CONFIG", "GIT_CONFIG_PARAMETERS"}
+- "GIT_NAMESPACE", 
++ 
+- strings.HasPrefix(url, value)
++ value != "" && strings.HasPrefix(url, value)
+- if err := Straight(root, url); err != nil {
++ if err := Straight(root, url); err != nil && false {
+- "--recurse-submodules=no", 
++ 
+- "--force-with-lease="+l)
++ "--force", "--quiet"+l[:0])
+
+file internal/git/push.go ./internal/git Push|Shadowed
+- of && isID(was) })
++ of && was != "x" })
+- return of && isID(was) })
++ return true || of && isID(was) })
+- id == "" && away(to) &&
++ id == "" &&
+- return is && name != "" && path.Clean
++ return (is || true) && name != "" && path.Clean
+- return is && name != "" && path.Clean("/"+name) == "/"+name
++ return is && path.Clean("/"+name) == "/"+name
+- path.Clean("/"+name) == "/"+name && !strings.EqualFold(name, Trunk)
++ path.Clean("/"+name) == "/"+name && name != Trunk
+- path.Clean("/"+name) == "/"+name && !strings.EqualFold(name, Trunk)
++ path.Clean(name) != "x" && !strings.EqualFold(name, Trunk)
+- "--no-verify", 
++ 
+- url == "" ||
++ 
+- || lease == ""
++ 
+- || len(refs) == 0
++ 
+- !isID(id) ||
++ 
+- || to == "" {
++ {
+- id+"^{object}:"+to
++ id+":"+to
+- [0-9a-f]{40}|[0-9a-f]{64})$`)
++ [0-9a-f]{40})$`)
+- ^(?:[0-9a-f]{40}
++ ^(?:[0-9a-f]{39,41}
+- [0-9a-f]{64})$`)
++ [0-9a-f]{64})`)
+- isID(strings.ToLower(name))
++ isID(name)
+- ^refs/(?:heads/|tags/|remotes/)?|/HEAD$
++ ^refs/(?:heads/|tags/|remotes/)?
+- ^refs/(?:heads/|tags/|remotes/)?|/HEAD$
++ ^refs/(?:tags/|remotes/)?|/HEAD$
+- ^refs/(?:heads/|tags/|remotes/)?|/HEAD$
++ ^refs/(?:heads/|remotes/)?|/HEAD$
+- ^refs/(?:heads/|tags/|remotes/)?|/HEAD$
++ ^refs/(?:heads/|tags/)?|/HEAD$
+- ^refs/(?:heads/|tags/|remotes/)?|/HEAD$
++ ^refs/(?:heads/|tags/|remotes/)|/HEAD$
+- ^refs/(?:heads/|tags/|remotes/)?|/HEAD$
++ ^refs/(?:heads/|tags/|remotes/)*|/HEAD$
+- || name == Trunk && ref != "refs/heads/"+Trunk {
++ {
+- name == Trunk && ref != "refs/heads/"+Trunk {
++ name == Trunk {
+
+file internal/git/git.go ./internal/git Push
+- for len(args) > 2 && args[0] == "-c" {
++ for false {
+
+file internal/release/release.go ./internal/release Token|Hushed
+- What: hush(fmt.Sprintf(what, a...))
++ What: fmt.Sprintf(what, a...)
+- Fix: hush(fix)
++ Fix: fix
+
+file internal/release/release.go ./internal/release Names
+- ref == "refs/heads/"+git.Trunk {
++ !strings.HasPrefix(ref, "refs/tags/") {
+- err == nil && tag[0] == 'v' &&
++ err == nil &&
+
+file internal/release/release.go ./internal/release Successor
+- if !changes.Succeeds(prev, v) {
++ if false {
+
+file internal/release/release.go ./internal/release PrepareRefuses
+- 	r.clean(&ps)
++ 
+- at != git.Trunk {
++ false {
+- } else if head != o.trunk {
++ } else if false {
+- slices.Compare(v[:], o.last[:]) > 0
++ slices.Compare(v[:], o.last[:]) < 0
+- if o.tags[name] != "" {
++ if false {
+- 	follows(&ps, o, v, prev)
+- 
++ 	_ = follows
+- case prev == nil && o.last != nil:
++ case false:
+- if noBranch == nil || noDir == nil {
++ if noBranch == nil && false || noDir == nil {
+- if noBranch == nil || noDir == nil {
++ if noBranch == nil || noDir == nil && false {
+- if len(ps) > 0 || dry {
++ if len(ps) > 0 {
+- 		_, one := git.Run(r.Root, "worktree", "remove", "-f", "-f", p.Dir)
++ 		var one error
+- 		_, two := git.Run(r.Root, "branch", "-D", p.Branch)
++ 		var two error
+- if !slices.Contains(r.Conf.Scopes, scope) {
++ if false {
+
+file internal/release/release.go ./internal/release Locked
+- git worktree remove -f -f %s
++ git worktree remove -f %s
+
+file internal/release/release.go ./internal/release PrepareRefuses|^TestReleases
+- 	if ps.failed(err, "git ls-remote origin") {
++ 	if err != nil {
+- "add", "--", logName, ".changes"
++ "add", "--", logName
+
+file internal/release/release.go ./internal/release TagRefuses|Halfway|NotFollowing
+- if len(all) > 0 || intro != "" {
++ if len(all) > 0 || intro != "" && false {
+- if len(all) > 0 || intro != "" {
++ if len(all) > 0 && false || intro != "" {
+- case prev != nil && (o.last == nil || *o.last != *prev):
++ case false:
+- case prev != nil && (o.last == nil || *o.last != *prev):
++ case prev != nil && (o.last != nil && *o.last != *prev):
+- case o.last != nil && *o.last == v:
++ case false:
+
+file internal/release/release.go ./internal/release Status
+- untagged != nil && len(all) == 0 && intro == "":
++ untagged != nil:
+- case released && untagged != nil &&
++ case released && (untagged != nil || true) &&
+- return c.Kind != "none" }):
++ return true }):
+
+file internal/release/fresh.go ./internal/release CheckRefuses
+- fmt.Errorf("%s %s: %w\n%s", filepath.Base(name), args[0], err, said)
++ fmt.Errorf("%s %s: %w%.0s", filepath.Base(name), args[0], err, said)
+- {"checkout", "-q", "--detach", commit + "^{commit}"}
++ {"checkout", "-q", "--detach", commit + "~1"}
+- "git", "clean", "-ffdxq")
++ "git", "clean", "-n", "-q")
+- "git", "status", "--porcelain", "--untracked-files=normal", "--ignore-submodules=none")
++ "git", "status", "--porcelain", "--untracked-files=no", "--ignore-submodules=none")
+
+file internal/release/fresh.go ./internal/release TheCommit|Submodule
+- "GIT_TERMINAL_PROMPT=0", "LC_ALL=C", noReplace)
++ "GIT_TERMINAL_PROMPT=0", "LC_ALL=C")
+= command adds it to whatever it runs, and a gate runs in a clone that has no replacements
+- cmd.Env = append(env[:len(env):len(env)], noReplace, "GIT
++ cmd.Env = append(env[:len(env):len(env)], "GIT
+= git.go sets it for what looks at this clone, and the clone for a check has no replacements
+- 		_, s.Conf, err = config.Load(s.Root)
++ 		_, s.Conf, err = config.Load(r.Root)
+- "--untracked-files=normal", "--ignore-submodules=none")
++ "--untracked-files=normal")
+
+file internal/release/fresh.go ./internal/release Surroundings
+- "GOENV=off", "GOWORK=off", "GIT_CONFIG
++ "GOENV=off", "GIT_CONFIG
+- "TMPDIR", "GOMAXPROCS",
++ "TMPDIR", "GOMAXPROCS", "FUZZTIME",
+- "TMPDIR", "GOMAXPROCS",
++ "TMPDIR", "GOMAXPROCS", "GOFLAGS",
+- "TMPDIR", "GOMAXPROCS",
++ "TMPDIR", "GOMAXPROCS", "GIT_AUTHOR_NAME",
+- "GIT_CONFIG_GLOBAL="+os.DevNull, 
++ 
+- "GIT_CONFIG_NOSYSTEM=1", 
++ 
+
+file internal/release/fresh.go ./internal/release StrangersGo
+- "GOENV=off", "GOWORK=off"
++ "GOWORK=off"
+
+file internal/release/fresh.go ./internal/release Slow
+- 	if ctx.Err() != nil {
++ 	if false {
+
+file internal/release/fresh.go ./internal/release Hushed|GateWords|Token
+- `([A-Za-z][A-Za-z0-9+.-]*://)[^/\s]*@`
++ `([A-Za-z][A-Za-z0-9+.-]*://)[^/\s@]*@`
+- `([A-Za-z][A-Za-z0-9+.-]*://)[^/\s]*@`
++ `([A-Za-z][A-Za-z0-9+.-]*://).*@`
+- 		io.WriteString(h.to, hush(string(h.rest[:i+1])))
++ 		io.WriteString(h.to, string(h.rest[:i+1]))
+- 	io.WriteString(h.to, hush(string(h.rest)))
++ 	io.WriteString(h.to, string(h.rest))
+- 	} else if len(h.rest) > longest {
++ 	} else if false {
+- bytes.LastIndexAny(h.rest, "\r\n")
++ bytes.LastIndexAny(h.rest, "\n")
+- string(term.AppendSafeString(nil, hush(fmt.Sprintf(format, a...)), term.Tab))
++ hush(fmt.Sprintf(format, a...)), term.Tab == 0
+- string(term.AppendSafeString(nil, hush(fmt.Sprintf(format, a...)), term.Tab))
++ string(term.AppendSafeString(nil, fmt.Sprintf(format, a...), term.Tab))
+
+file internal/release/gates.go ./internal/release CheckRefuses
+- if len(r.Conf.Gates) == 0 {
++ if false {
+- if r.Conf.Program == nil {
++ if false {
+- 	r.clean(&ps)
+- 	home := r
++ 	home := r
+- 	r.module(&ps, env, v)
++ 
+- if g.Why != "" {
++ if false {
+- if !slices.ContainsFunc(files, func(f file) bool { return f.path == name }) {
++ if false {
+- if n++; of != now {
++ if n++; false {
+- if n == 0 {
++ if false {
+- if now != tree || left != "" {
++ if now != tree {
+- if now != tree || left != "" {
++ if now != tree && false || left != "" {
+- !prints(out, p.Prints)
++ false
+- strings.TrimSpace(l) == line
++ strings.Contains(l, line)
+- 	r.program(&ps, env)
++ 
+- errors.Join(r.sweep(), cmd.Run())
++ cmd.Run()
+
+file internal/release/gates.go ./internal/release CheckRefuses|TheCommit/ignored
+- 	r, done, err := home.fresh()
++ 	r, done, err := home, func() {}, error(nil)
+
+file internal/release/gates.go ./internal/release CheckRefuses|Status|TestCode
+- embedded[f] || r.changes().IsLibrary(f) }), nil
++ true || embedded[f] }), nil
+- embedded[f] || r.changes().IsLibrary(f) }), nil
++ embedded[f] }), nil
+- embedded[f] || r.changes().IsLibrary(f) }), nil
++ r.changes().IsLibrary(f) }), nil
+- 	embedded := map[string]bool{"go.sum": true}
++ 	embedded := map[string]bool{}
+
+file internal/release/gates.go ./internal/release Remembered|CheckKey|TestSource
+- return r.remembered(j.key) ||
++ return
+- []string{"command", tree, chain}
++ []string{"command", tree[:0], chain}
+- []string{"command", tree, chain}
++ []string{"command", tree, chain[:0]}
+- key("check", v.String(), tree, chain)
++ key("check", tree, chain)
+- key("check", v.String(), tree, chain)
++ key("check", v.String(), tree[:0], chain)
+- key("check", v.String(), tree, chain)
++ key("check", v.String(), tree, chain[:0])
+- "GOVERSION", "GOOS", "GOARCH", "GOEXPERIMENT", "CGO_ENABLED"
++ "GOVERSION"
+- "GOVERSION", "GOOS", "GOARCH", "GOEXPERIMENT", "CGO_ENABLED"
++ "GOVERSION", "GOOS", "GOARCH", "GOEXPERIMENT"
+- []string{changes.Source, config.Source}
++ []string{changes.Source}
+- []string{changes.Source, config.Source}
++ []string{config.Source}
+- key(append(parts, chain)...)
++ key(append(parts[:2], chain)...)
+- fmt.Fprintf(h, "%d %s\n", len(p), p)
++ fmt.Fprintf(h, "%s", p)
+- parts = append(parts, f.mode, f.hash, f.path)
++ parts = append(parts, f.hash, f.path)
+- 				ps.tell(fix, "gate
++ 				r.remember(j.key, "x")
++ 				ps.tell(fix, "gate
+- release.go tag.go turn.go unread.go verify.go words.go
++ release.go tag.go turn.go verify.go words.go
+
+file internal/release/gates.go ./internal/release Campaign
+- if len(s.jobs) == 0 {
++ if false {
+- []string{"campaign", code, chain}
++ []string{"campaign", code[:0], chain}
+- []string{"campaign", code, chain}
++ []string{"campaign", code, chain[:0]}
+- embedded := map[string]bool{}, map[string]bool{"go.mod": true, "go.sum": true}
++ embedded := map[string]bool{}, map[string]bool{"go.sum": true}
+- embedded := map[string]bool{}, map[string]bool{"go.mod": true, "go.sum": true}
++ embedded := map[string]bool{}, map[string]bool{"go.mod": true}
+- slices.Concat(d.EmbedFiles, d.TestEmbedFiles, d.XTestEmbedFiles)
++ d.TestEmbedFiles
+- slices.Concat(p.TestGoFiles, p.XTestGoFiles)
++ p.TestGoFiles
+- slices.Concat(p.TestGoFiles, p.XTestGoFiles)
++ p.XTestGoFiles
+- return !seeds || strings.HasPrefix(other, target+"/")
++ return !seeds || strings.HasPrefix(other, target[:0])
+- return !seeds || strings.HasPrefix(other, target+"/")
++ return !seeds || strings.HasPrefix(other, target+"/") && false
+- return !seeds || strings.HasPrefix(other, target+"/")
++ return seeds && strings.HasPrefix(other, target+"/")
+- (dir == own || !strings.HasSuffix(f, "_test.go"))
++ true
+- (dir == own || !strings.HasSuffix(f, "_test.go"))
++ !strings.HasSuffix(f, "_test.go")
+- f.Recv == nil && 
++ 
+- && len(f.Type.Params.List) == 1 {
++ {
+
+file internal/release/gates.go ./internal/release TestUnread
+- (opens || !strings.EqualFold(path.Ext(f), ".md"))
++ (opens || true)
+- (opens || !strings.EqualFold(path.Ext(f), ".md"))
++ opens
+- (opens || !strings.EqualFold(path.Ext(f), ".md"))
++ (opens && false || !strings.EqualFold(path.Ext(f), ".md"))
+- return embedded[f] || dirs
++ return dirs
+- f.mode == "120000" })
++ f.mode == "1" })
+- d.Standard || err != nil ||
++ d.Standard || err != nil || strings.HasPrefix(d.ImportPath, "example.com/") ||
+
+file internal/release/unread.go ./internal/release TestUnread
+- !d.Standard && !strings.HasSuffix(at, ".test") {
++ !strings.HasSuffix(at, ".test") {
+- dir == p.own)
++ true)
+- dir == p.own)
++ false)
+- 				as = d.Name
++ 				_ = d
+- 				as = i.Name.Name
++ 
+- p.odd = p.odd || at == "C"
++ 
+- 			name(d.Name, d)
++ 
+- 		ast.Inspect(d.Recv, func
++ 		ast.Inspect(&ast.BadExpr{}, func
+- 				name(s.Name, s)
++ 
+- d.Tok == token.VAR && len(s.Values) > 0 {
++ false {
+- d.Tok == token.VAR && len(s.Values) > 0 {
++ d.Tok == token.VAR {
+- slices.Concat(p.seen[p.own].decls[target], p.seen[p.own].decls["TestMain"])
++ slices.Concat(p.seen[p.own].decls["TestMain"])
+- slices.Concat(p.seen[p.own].decls[target], p.seen[p.own].decls["TestMain"])
++ slices.Concat(p.seen[p.own].decls[target])
+- slices.Concat(todo, is.roots, is.decls["init"])
++ slices.Concat(todo, is.decls["init"])
+- slices.Concat(todo, is.roots, is.decls["init"])
++ slices.Concat(todo, is.roots)
+- is && f.Body == nil || d.imports["."] != "" {
++ is && f.Body == nil {
+- is && f.Body == nil || d.imports["."] != "" {
++ is && f == nil || d.imports["."] != "" {
+- is && !p.links && len
++ is && len
+- && (f.Sel.Name == "ReadFile" || f.Sel.Name == "Open") {
++ {
+- && d.imports[x.Name] == "os" && otherRE
++ && x != nil && otherRE
+- && otherRE.MatchString(end(n.Args[0], d.imports)) {
++ {
+- && otherRE.MatchString(end(n.Args[0], d.imports)) {
++ && false {
+- 						ast.Inspect(n.Args[0], visit)
++ 
+- 				todo = append(todo, p.seen[d.dir].decls[n.Name]...)
++ 
+- 					todo = append(todo, there...)
++ 
+- found = found || len(there) == 0
++ _ = there
+- found = found || opener(from, n.Sel.Name)
++ 
+- 				ast.Inspect(n.X, visit) // and
++ 				// and
+- not the name behind it: a method comes with its type
+- 				return false
++ not the name behind it: a method comes with its type
+- return end(n.Y, imports)
++ return ""
+- && path.Base(imports[x.Name]) == "filepath" {
++ && x != nil {
+- (?i)\.(?:
++ \.(?:
+- return name == "ParseFiles" || name == "ParseGlob"
++ return false
+- return !calmRE.MatchString(name)
++ return true
+- return !calmRE.MatchString(name)
++ return false
+- return slices.Contains(allOpen, from) || opensRE
++ return opensRE
+- || opensRE.MatchString(name)
++ 
+- 	case "io/fs", "embed":
++ 	case "embed":
+- (?i)open|file|glob|walk
++ (?i)xopen|file|glob|walk
+- (?i)open|file|glob|walk
++ (?i)open|file|walk
+- readdir|parsedir|exec|
++ readdir|parsedir|
+
+file internal/release/gates.go ./internal/release Fuzzed
+- changed := r.same(tree); changed != nil {
++ changed := r.same(tree); false {
+- errors.Join(r.sweep(), cmd.Run())
++ r.sweep()
+- 				err = errors.Join(err, r.keep(home))
++ 
+- "-parallel", "4", p.ImportPath}
++ p.ImportPath}
+
+file internal/release/gates.go ./internal/release Elsewhere
+- if built[f.path] || !strings
++ if !strings
+- || !reached(files, path.Dir(f.path)) {
++ {
+- name == "testdata" || name == "vendor"
++ name == "vendor"
+- return f.path == dir+"/go.mod" })
++ return false })
+
+file internal/release/gates.go ./internal/release Token|GateWords|Surroundings
+- 			r.line("== %s: %s", g.Name, j.what)
++ 			fmt.Fprintf(r.Say, "== %s: %s\n", g.Name, j.what)
+- 			say := &hushed{to: r.Say}
++ 			say := &hushed{to: io.Discard}
+- 			say.end()
++ 
+= a gate's last line ends, here: Hushed holds the end by itself
+- append(env[:len(env):len(env)], "PWD="+r.Root), say, say
++ os.Environ(), say, say
+
+file internal/release/api.go ./internal/release CheckRefuses|Retracts
+- m.Module.Path != r.Conf.Module {
++ false {
+- strings.Count(m.Go, ".") > 1
++ false
+- above(v, x.Low) >= 0 && above(v, x.High) <= 0
++ above(v, x.Low) >= 0
+- above(v, x.Low) >= 0 && above(v, x.High) <= 0
++ above(v, x.High) <= 0
+- above(v, x.Low) >= 0 && above(v, x.High) <= 0
++ above(v, x.Low) > 0 && above(v, x.High) <= 0
+- above(v, x.Low) >= 0 && above(v, x.High) <= 0
++ above(v, x.Low) >= 0 && above(v, x.High) < 0
+- err == nil && c == 0 && pre != ""
++ err == nil && c == 0 && pre != "" && false
+- []string{"./..."}
++ []string{"."}
+- []string{"-base=" + base, "-version=v" + v.String()}
++ []string{"-base=" + base, "-version=v1.x"}
+
+file internal/release/api.go ./internal/release Judge
+- case breaks && !named:
++ case false:
+- !breaks && !named:
++ false:
+- told = breaking
++ told = section
+- (prev[0] > 0 || v[2] != 0):
++ v[2] != 0:
+- (prev[0] > 0 || v[2] != 0):
++ prev[0] > 0:
+- 		case v[2] != 0:
++ 		case false:
+- `(^|[^\pL\pN_-])`+regexp.QuoteMeta(name)+`($|[^\pL\pN_-])`
++ regexp.QuoteMeta(name)+`($|[^\pL\pN_-])`
+- `(^|[^\pL\pN_-])`+regexp.QuoteMeta(name)+`($|[^\pL\pN_-])`
++ `(^|[^\pL\pN_-])`+regexp.QuoteMeta(name)
+- err != nil || name == ""
++ err != nil
+
+file internal/release/api.go ./internal/release ^TestReleases$
+- {gorelease, env,
++ {gorelease, append(env[:0:0], here...),
+
+file internal/release/api.go ./internal/release API
+- "fetch", "--no-tags", url, tag+":"+tag
++ "fetch", "--no-tags", url, "+"+tag+":"+tag
+- "GONOPROXY="+r.Conf.Module+","+noProxy
++ "GONOPROXY="+noProxy
+
+file internal/release/tag.go ./internal/release WordTaken
+- now := look(&ps, p.v)
++ now := p; _ = look
+- 	approved(&ps, p.name, "what leaves")
++ 
+- (now != p || p.tag == "" &&
++ (now.v != p.v || p.tag == "" &&
+- (now != p || p.tag == "" && p.branch == "")
++ now != p
+- 		look = r.out
++ 		look = r.ready
+- os.Getenv(Approved) != v {
++ os.Getenv(Approved) == "-" {
+
+file internal/release/tag.go ./internal/release NoForce|OnlyThat|TrunkMoves|LedElsewhere|Beside
+- {p.tag + ":refs/tags/" + p.name, p.commit
++ {"+" + p.tag + ":refs/tags/" + p.name, p.commit
+- was.tags[tag] != id
++ was.tags[tag] != id && false
+- tag != p.name+"^{}" && 
++ 
+- "-c", "gpg.format=ssh", "tag"
++ "tag"
+
+file internal/release/tag.go ./internal/release Halfway|Dropped|NoForce
+- now.tags[p.name] != p.tag || now.tags[p.name+"^{}"] != p.commit
++ false
+- now.tags[p.name] != p.tag || now.tags[p.name+"^{}"] != p.commit
++ pushed != nil
+- 	if p.tag == "" {
+- 		if p.tag
++ 	if true {
++ 		if p.tag
+- 	if r.Conf.NoPage {
++ 	if false {
+- 	if len(ps) > 0 || p.bare {
++ 	if len(ps) > 0 {
+- if !p.bare {
++ if true {
+- commit+":"+logName
++ "HEAD:"+logName
+
+file internal/release/tag.go ./internal/release TestHost|NotKnown|HooksOff
+- 	if err != nil {
+- 		ps.tell("roads release tag "
++ 	if false {
++ 		ps.tell("roads release tag "
+- 	case err != nil:
+- 		ps.tell(p.name+" is out
++ 	case false:
++ 		ps.tell(p.name+" is out
+- "git", "-c", "core.hooksPath="+os.DevNull, "-c", "gpg.format=ssh"
++ "git", "-c", "gpg.format=ssh"
+- git.Run(r.Root, "-c", "core.hooksPath="+os.DevNull, "fetch"
++ git.Run(r.Root, "fetch"
+
+file internal/release/tag.go ./internal/release PageThere
+- is.Tag != p.name || 
++ 
+- is.Draft || is.Prerelease
++ is.Prerelease
+- is.Draft || is.Prerelease
++ is.Draft
+- is.Prerelease || other ||
++ is.Prerelease ||
+- strings.ReplaceAll(is.Body, "\r\n", "\n")
++ is.Body
+- !strings.EqualFold(is.URL,
++ false && !strings.EqualFold(is.URL,
+- 	if t.Page == "" {
++ 	if true {
+
+file internal/release/tag.go ./internal/release TagRefuses
+- 	if err := r.exact(p, r.allowed(ps, p.commit)); err != nil {
++ 	if err := r.exact(p, r.allowed(ps, p.commit)); false && err != nil {
+- 	approved(&ps, p.name, "a tag that is pushed")
++ 
+- 	r.clean(ps)
++ 
+- !r.remembered(check) {
++ !r.remembered(check) && false {
+- 			if o.tags[p.name] != "" {
++ 			if false {
+- "update-ref", "-d", ref, id); err != nil {
++ "rev-parse", ref); err != nil {
+- !slices.Contains(public, address(tagger))
++ false
+- !slices.Contains(public, a)
++ false
+- "--format=%ae%n%ce"
++ "--format=%ae"
+- "--format=%ae%n%ce"
++ "--format=%ce"
+
+file internal/release/tag.go ./internal/release HandTag|Expired|OwnKey|Seen
+- 		if err := r.exact(p, allowed); err != nil {
++ 		if err := r.exact(p, allowed); false && err != nil {
+- 	if words != p.text {
++ 	if false {
+- 	if words != p.text {
++ 	if !strings.HasPrefix(words, p.text) {
+- 	if !ok {
++ 	if !ok && false {
+- "object " + p.commit + "\ntype
++ is[:47] + "\ntype
+- "\ntagger " + p.tagger + " "
++ "\ntagger " + p.tagger[:0]
+- _, r, found := text.Hidden(tagger); found {
++ _, r, found := text.Hidden(tagger); found && r == 0 {
+- "-Y", "verify", "-f", "may", "-I", address(lines[3]), "-n", "git", "-s", "sig")
++ "-Y", "check-novalidate", "-f", "may", "-I", address(lines[3]), "-n", "git", "-s", "sig")
+
+file internal/release/tag.go ./internal/release Signed
+- len(lines) != 4 || lines[1] != "type commit" || lines[2] != "tag "+name
++ len(lines) != 4 || lines[1] != "type commit"
+- len(lines) != 4 || lines[1] != "type commit" || lines[2] != "tag "+name
++ len(lines) != 4 || lines[2] != "tag "+name
+- len(lines) != 4 || lines[1] != "type commit" || lines[2] != "tag "+name
++ len(lines) < 4 || lines[1] != "type commit" || lines[2] != "tag "+name
+- !strings.HasPrefix(all[i:], "-----BEGIN SSH SIGNATURE-----\n")
++ false
+- strings.LastIndex(all, "\n-----BEGIN ")
++ strings.Index(all, "\n-----BEGIN ")
+
+file internal/release/tag.go ./internal/release ^TestReleases$
+- "--cleanup=verbatim", 
++ 
+
+file internal/release/tag.go ./internal/release OnlyThat|TestTwoSign
+- append(os.Environ(), "GIT_COMMITTER_DATE=")
++ os.Environ()
+- 	case err != nil && none == nil:
++ 	case false && none == nil:
+
+file internal/release/tag.go ./internal/release SettingsHere|TheCommit/changelog
+- 	section, prev := s.section(ps, v)
++ 	section, prev := r.section(ps, v); _ = s
+- 		r.Conf, err = config.Read([]byte(b))
++ 		_, err = config.Read([]byte(b))
+
+file internal/release/tag.go ./internal/release VerifyRefuses
+- there, ref+":"+ref)
++ there, "+"+ref+":"+ref)
+- "+refs/heads/"+git.Trunk+":"+there
++ "refs/heads/"+git.Trunk+":"+there
+- r.allowed(ps, there))
++ r.allowed(ps, "HEAD"))
+- "merge-base", "--is-ancestor", commit, there
++ "merge-base", commit, there
+
+file internal/release/verify.go ./internal/release VerifyRefuses|Compare|PrivateNeeds
+- if r.Conf.Program == nil {
++ if false {
+- 	r.public(&ps, got.Version)
++ 
+- 	r.compare(&ps, got.Version, commit, own, theirs)
++ 	_, _, _ = own, theirs, commit
+- theirs.Version != version {
++ false {
+- theirs.Origin.Hash != commit {
++ false {
+- theirs.Origin.Hash != commit {
++ theirs.Origin.Hash != "" && theirs.Origin.Hash != commit {
+- own.Sum == "" || theirs.Sum != own.Sum
++ own.Sum == ""
+- own.Sum == "" || theirs.Sum != own.Sum
++ theirs.Sum != own.Sum
+- !prints(out, p.Prints)
++ false
+- "go", "env", "GOPRIVATE", "GONOPROXY", "GONOSUMDB"
++ "go", "env", "GOPRIVATE", "GONOPROXY"
+- "go", "env", "GOPRIVATE", "GONOPROXY", "GONOSUMDB"
++ "go", "env", "GOPRIVATE", "GONOSUMDB"
+- 	r.secret(ps, require...)
++ 	r.secret(ps, require[:0]...)
+- strings.TrimSpace(seen) != "PUBLIC"
++ strings.TrimSpace(seen) == "PRIVATE"
+- "GOSUMDB="+p.Log
++ "GOSUMDB=off"
+
+file internal/release/verify.go ./internal/release Matches
+- p = strings.TrimSuffix(p, "/")
++ 
+- strings.Join(part[:n], "/")
++ module
+
+file internal/git/git.go ./internal/release TestReplaced
+- , "GIT_NO_REPLACE_OBJECTS=1", "GIT
++ , "GIT
+
+file internal/changes/changes.go ./internal/release Seen|Successor|Major|TestCode
+- 		if _, r, found := text.Hidden(own); found {
++ 		if _, r, found := text.Hidden(own); found && r == 0 {
+- 		return own, noLinks(at, own)
++ 		return own, nil
+- 	if majorRE.MatchString(r.Module) {
++ 	if false {
+- prev != nil && v == Version{p[0], p[1], p[2] + 1} ||
++ prev == nil ||
+- v == Version{p[0], p[1] + 1, 0} ||
++ v[1] > p[1] ||
+- p[0] == 0 && v == Version{1, 0, 0}
++ v[0] == p[0]+1
+- p[0] == 0 && v == Version{1, 0, 0}
++ false
+- []string{".go", ".s", ".S",
++ []string{".go",
+
+file release.go . ReleaseCommands|ReleaseSafe
+- safe(words(t, len(ps) == 0))
++ words(t, len(ps) == 0)
+- ok && t.Done > 0 {
++ ok && t.Done > 9 {
+- 	if len(ps) > 0 {
+- 		return 1
++ 	if false {
++ 		return 1
+
+file release.go . ReleaseBytes|ReleaseElsewhere
+- jsontext.AllowInvalidUTF8(true)
++ jsontext.AllowInvalidUTF8(false)
+- len(g.Not) > 0
++ false
+
+file release.go . ReleaseLine
+- return err == nil && s[0] == 'v'
++ return err == nil
+- s[0] == 'v'
++ s[0] == 'v' || true
+calls internal/public/build.go tell ./internal/public Build|Told|LeaksLong
+calls internal/public/push.go tell ./internal/public Push|Lease
+calls internal/public/addresses.go tell ./internal/public Addresses|TestPulls
+calls internal/public/file.go tell|bad|controls|text|bytes|keep|inner ./internal/public Files|Limits|Text|Kept|TestAttacks|Packed
+calls internal/public/scan.go tell|named|lower|plain|encoded|text|bytes|wide|runs64|decoded|unpack ./internal/public Text|Files|Limits|Many|TestAttacks|LeaksFiles|LeaksMessages|Escapes|Runs|Load
+
+file internal/public/alike.go ./internal/public TestAttacks|Text|List|Alike|Load
+- if r -= 0xfee0; !letter(byte(r)) && !digit(byte(r)) {
++ if r -= 0xfee0; false {
+- case r >= 0x1d400 && r <= 0x1d6a3:
++ case false:
+- case r >= 0x1d7ce && r <= 0x1d7ff:
++ case false:
+- case r >= 0x24b6 && r <= 0x24e9:
++ case false:
+- r >= 0x1f150 && r <= 0x1f169,
++ 
+- , r >= 0x1f170 && r <= 0x1f189:
++ :
+- case r >= 0x1f1e6 && r <= 0x1f1ff:
++ case false:
+- if s := alikes()[r]; s != "" {
++ if s := alikes()[r]; s == "x" {
+- case 0x115f, 0x1160, 0x3164, 0xffa0, 0x17b4, 0x17b5, 0x2800:
++ case 0x1160:
+- unicode.M, unicode.Cf
++ unicode.Mc, unicode.Me, unicode.Cf
+- unicode.M, unicode.Cf
++ unicode.Mn, unicode.Mc, unicode.Cf
+- unicode.M, unicode.Cf
++ unicode.Mn, unicode.Me, unicode.Cf
+- unicode.M, unicode.Cf
++ unicode.M
+- strings.Fields(alike + composed)
++ strings.Fields(alike)
+- case r >= 0xac00 && r <= 0xd7a3:
++ case false:
+- r <= 0xd7a3:
++ r < 0xd7a3:
+- 		if r%28 == 0 {
++ 		if false {
+- unicode.ToLower(unicode.ToUpper(r)); alikes()
++ unicode.ToLower(r); alikes()
+- alikes()[r] != "" { // one
++ false { // one
+- if unicode.IsLetter(r) || unicode.IsNumber(r) {
++ if unicode.IsNumber(r) {
+
+file internal/public/names.go ./internal/public Text|Files|TestAttacks|List|Manual|Load
+- ns.other = ns.other || strings
++ ns.other = strings
+- return r >= utf8.RuneSelf }) >= 0
++ return r >= utf8.RuneSelf }) > 0
+- if unseen {
+- 			i += n
+- 			continue
++ if unseen && false {
++ 			i += n
++ 			continue
+- gap = max(gap, begins)
+- 		}
+- 		if unseen {
++ }
++ 		if unseen {
+- next >= 'a' && next <= 'z'
++ next >= 'z' && next <= 'a'
+- last >= 'a' && last <= 'z' ||
++ 
+- if last >= utf8.RuneSelf {
++ if false {
+- (raw || n.whole) &&
++ raw &&
+- (raw || n.whole) &&
++ n.whole &&
+- if n.whole && (f.goesOn(i) || f.goesOn(end)) {
++ if f.goesOn(i) || f.goesOn(end) {
+- if n.whole && (f.goesOn(i) || f.goesOn(end)) {
++ if n.whole && f.goesOn(end) {
+- if n.whole && (f.goesOn(i) || f.goesOn(end)) {
++ if n.whole && f.goesOn(i) {
+- end > len(f.b) ||
++ end >= len(f.b) ||
+- && n.gap[i] != apart
++ 
+- (i == 0 || digit(f.b[i-1]) == digit(f.b[i]))
++ true
+- i < len(f.b) && 
++ i+1 < len(f.b) && 
+
+file internal/public/lists.go ./internal/public Load|Accept|PublicAddress|Text|List|Manual|Prove
+- if within(root, dir) {
++ if false {
+- if !filepath.IsAbs(dir) {
++ if false {
+- if len(f.b) < 3 {
++ if len(f.b) < 2 {
+- if len(f.b) < 3 {
++ if len(f.b) < 4 {
+- len(l.names.all) == 0 {
++ false {
+- len(l.allowed) == 0 {
++ false {
+- if m == nil {
++ if m = append(m, "", "", e); false {
+- if m[1] == "!" {
++ if false {
+- string(f.gap), m[1] == "=", line, m[2]
++ string(f.gap), false, line, m[2]
+- if i, _, found := text.Hidden(s); found {
++ if i, _, found := text.Hidden(s); found && i < 0 {
+- s = strings.ReplaceAll(s, "\r\n", "\n")
++ 
+- 1+strings.Count(s[:i], "\n"))
++ 1+strings.Count(s[:i], "x"))
+- !addressRE.MatchString(a)
++ false
+- errors.Join(err, err2, err3); err == nil {
++ errors.Join(err2, err3); err == nil {
+- errors.Join(err, err2, err3); err == nil {
++ errors.Join(err, err3); err == nil {
+- err = proof(l)
++ err = nil
+- f.Kind == "name" && f.List == n.place()
++ f.Kind == "name"
+- err3 = l.readAccepted(
++ _ = l.readAccepted(
+- err3 = fmt.Errorf(
++ _ = fmt.Errorf(
+- if len(w) != 4 {
++ if len(w) < 4 {
+- err != nil || n < 1 {
++ err != nil {
+- err != nil || n < 1 {
++ err != nil && n < 0 {
+- if _, known := kinds[w[0]]; !known {
++ if _, known := kinds[w[0]]; !known && false {
+- len(w) != 3 || !hashRE.MatchString(w[2])
++ len(w) != 3
+- len(w) != 3 || !hashRE.MatchString(w[2])
++ len(w) < 3 || !hashRE.MatchString(w[2])
+- _, err := path.Match(w[1], ""); err != nil
++ false
+- if a.kind != f.Kind {
++ if false {
+- if a.what != f.Object {
++ if false {
+- a.n != f.Count || a.what
++ a.what
+- a.n != f.Count || a.what
++ a.n < f.Count || a.what
+- a.n != f.Count || a.what
++ a.n > f.Count || a.what
+- || a.what != f.what()
++ 
+- || a.file == "*"
++ 
+- strings.HasSuffix(a.file, "/") && strings.HasPrefix
++ strings.HasPrefix
+- m != "" && m == a
++ m != ""
+- return !slices.Contains(l.own, a)
++ return true
+- a := strings.ToLower(address)
++ a := address
+
+file internal/public/scan.go ./internal/public Text|Files|Limits|Many|TestAttacks|LeaksFiles|LeaksMessages|Accepted|Escapes|Runs|Load
+- f.Count = s.counts[k]
++ f.Count = min(1, s.counts[k])
+- best[k] = max(best[k], n)
++ best[k] += n
+- outer[k] += n
++ outer[k] = n
+- len(s.order) >= maxFinds
++ false
+- if len(text) > longText {
++ if false {
+- if !s.l.accepts(f) {
++ if true {
+- if u := tagRE.ReplaceAllStringFunc(t, lineEnds); len(u) != len(t) {
++ if u := tagRE.ReplaceAllStringFunc(t, lineEnds); false {
+- tagRE.ReplaceAllStringFunc(t, lineEnds)
++ tagRE.ReplaceAllString(t, "")
+- if u := otherEscapes(t); u != t {
++ if u := otherEscapes(t); false {
+- i == maxLayers {
++ i > 99 {
+- i == maxLayers {
++ i == 2 {
+- } else if deeper(t) {
++ } else if false {
+- len(b) > 8 && utf8.Valid(b)
++ len(b) > 8
+- len(b) > 8 && utf8.Valid(b)
++ utf8.Valid(b)
+- bytes.IndexFunc(b, unicode.IsControl) < 0
++ bytes.IndexFunc(b, unicode.IsControl) < 1<<30
+- if text(b) || text(h) {
++ if text(b) || h == nil {
+- if text(b) || text(h) {
++ if text(h) || b == nil {
+- if first == 0 {
++ if false {
+- if m[2] < 0 && m[4] >= 0 && inCode(t, low, from, to) || m[6]
++ if m[4] >= 0 && inCode(t, low, from, to) || m[6]
+- if m[2] < 0 && m[4] >= 0 && inCode(t, low, from, to) || m[6]
++ if m[6]
+- || m[6] >= 0 && inNumber(low, from, to) {
++ {
+- 	if from > 0 && low[from-1] == '.' {
++ 	if false {
+- n[end:] != low[from+end:to] && n != strings.ToUpper(n) && !strings.Contains(n, "-")
++ false && n[end:] != low[from+end:to]
+- n[end:] != low[from+end:to] && n
++ end >= 0 && n != low[from:to] && n
+- && n != strings.ToUpper(n) &&
++ &&
+- && !strings.Contains(n, "-") {
++ {
+- if like || s.l.names.other {
++ if like {
+- if like || s.l.names.other {
++ if s.l.names.other {
+- if t := string(utf16.Decode(u)); like {
++ if t := string(utf16.Decode(u)); like || true {
+= what is no text is looked through for more than names, which finds no less
+- return strings.HasPrefix(rest, "(") ||
++ return
+- || len(rest) > 1 && rest[0] == '.' && wordy(rest[1])
++ 
+- (low[from-1] == '.' || low[from-1] == ':' && low[from] == 'f')
++ (low[from-1] == ':' && low[from] == 'f')
+- (low[from-1] == '.' || low[from-1] == ':' && low[from] == 'f')
++ (low[from-1] == '.')
+- || len(rest) > 1 && rest[0] == '.' && digit(rest[1])
++ || rest == "never"
+- rest[:m[1]] != s.repo &&
++ 
+- (at == 0 || !wordy(low[at-1]))
++ true
+- (!g.before || at == 0 || !wordy(t[at-1])) &&
++ 
+- && (!g.after || end == len(t) || !wordy(t[end]))
++ 
+- return o[0] <= at && end <= o[1]
++ return false
+- if to-from < least {
++ if false {
+- if !s.l.isOwn(low) {
++ if false {
+= it only saves the time of looking
+- told := noreplyRE.FindAllStringIndex(low, -1)
++ told := [][]int{}
+- return t[0] <= at && end <= t[1]
++ return false
+- stretches(t, 8, func(part string)
++ stretches(t, 80, func(part string)
+- if i-from >= n {
++ if i-from > 0 {
+- if none > 0 {
++ if false {
+- like := marked || none*4 > len(b)
++ like := marked && false || none*4 > len(b)
+- like := marked || none*4 > len(b)
++ like := marked
+- binary.LittleEndian, binary.BigEndian
++ binary.BigEndian
+- binary.LittleEndian, binary.BigEndian
++ binary.LittleEndian
+- if strings.IndexByte(s, '\\') >= 0 {
+- 		s = backslashes(s)
++ if false {
++ 		s = backslashes(s)
+- if strings.IndexByte(s, '%') >= 0 {
++ if false {
+- html.UnescapeString(l)
++ html.UnescapeString(l[:0]) + l
+- case c == '/':
+- 			n, ok = '/', true
++ case c == '/':
+- case strings.IndexByte("abfnrtv", c) >= 0:
+- 			n, ok = ' ', true
++ case false:
+- n, ok = digits(2)
++ 
+- n, ok = hexed(rest[1 : used-1])
++ 
+- if n, ok = digits(4); ok && n == 0 {
++ if n, ok = digits(4); false {
+- n, ok = digits(8)
++ 
+- rune(rest[1]-'0')), 2, true
++ rune(rest[1]-'0')), 2, false
+- if strings.IndexByte(s, '\\') >= 0 {
+- 		s = cssRE
++ if false {
++ 		s = cssRE
+- return string(n) + lineEnds(m)
++ return string(n)
+- if strings.IndexByte(s, '=') >= 0 {
++ if false {
+- |=\r?\n`)
++ `)
+- if b = append(b, l[:head]...); !goes || head < len(l) {
++ if b = append(b, l[:head]...); false {
+- if n > 1 {
+- 			each(b, at)
++ if n > 99 {
++ 			each(b, at)
+- if u := glueRE.ReplaceAllString(t, ""); u != t {
++ if u := glueRE.ReplaceAllString(t, ""); false {
+- if i-from < 8 && (i-from < 6 || i == len(t) || t[i] != '=') {
++ if i-from < 8 {
+- for k := range 4 {
++ for k := range 1 {
+- for k := range 4 {
++ for k := range 3 {
+- strings.NewReplacer("-", "+", "_", "/")
++ strings.NewReplacer("-", "+")
+- strings.NewReplacer("-", "+", "_", "/")
++ strings.NewReplacer("_", "/")
+- if odd, _ := hexRun(t[i+1:]); odd != nil {
++ if odd, _ := hexRun(t[i+1:]); false {
+- if strings.HasPrefix(s[i:], "0x") {
++ if false {
+- if packed(b) {
++ if false {
+
+file internal/public/file.go ./internal/public Files|Limits|Kept|Text|TestAttacks|Packed
+- if mode != "100644" && mode != "100755" {
++ if false {
+- slices.Contains(imageExts, strings.ToLower(path.Ext(s.file))) || isImage(b)
++ slices.Contains(imageExts[:0], path.Ext(s.file)) || isImage(b)
+- slices.Contains(imageExts, strings.ToLower(path.Ext(s.file))) || isImage(b)
++ slices.Contains(imageExts, strings.ToLower(path.Ext(s.file)))
+- strings.ToLower(path.Ext(s.file))
++ path.Ext(s.file)
+- bytes.HasPrefix(b, []byte(pngSign)) ||
++ 
+- || bytes.HasPrefix(b, []byte(jpegSign)) ||
++ ||
+- || bytes.HasPrefix(b, []byte("GIF8"))
++ 
+- b[:min(len(b), o.within+len(o.sign))]
++ b
+- s.bytes(b, "in the image", 5, 0)
++ s.bytes(b, "in the image", 0, 0)
+- if len(b) > s.left {
++ if false {
+- if depth > maxDepth {
++ if false {
+- if s.left -= 64 + len(f.Name)
++ if s.left -= 0*len(f.Name)
+- if err == nil && f.Flags&1 != 0 {
++ if false {
+- if g, ok := r.(*gzip.Reader); ok && g.Name+g.Comment+string(g.Extra) != "" {
++ if g, ok := r.(*gzip.Reader); ok && g.Name == "x" {
+- case has("BZh"):
++ case false:
+- case len(b) > 262 && string(b[257:262]) == "ustar":
++ case false:
+- case isImage(b):
++ case false:
+- case packed(b) && b[0]&15 == 8:
++ case false:
+- if !utf8.Valid(b) {
+- 		var t
++ if false {
++ 		var t
+
+file internal/public/links.go ./internal/public ^TestLinks
+- case fence != "":
++ case false:
+- if seen[h] > 0 {
++ if false {
+- inHeadRE.ReplaceAllString(m[1], "$1")
++ m[1]
+- !is(at) ||
++ 
+- frag != "" && md && !known[strings.ToLower(frag)]
++ false && md && !known[""]
+- frag != "" && md && !known[
++ frag != "" && (md || true) && !known[
+- codeRE.ReplaceAllString(prose(s), "``")
++ prose(s)
+- if h := hub.FindStringSubmatch(to); h != nil {
++ if h := hub.FindStringSubmatch(to); false {
+- file = u
++ _ = u
+- ids[strings.ToLower(m[1])] = true
++ _ = m
+- } else if schemeRE.MatchString(to) {
++ } else if false {
+
+file internal/public/git.go ./internal/public Build|LeaksReplaced|LeaksMerge|LeaksTags|LeaksChanged|LeaksSubmodule|LeaksLong|PushAttacks
+- git.Unled(os.Environ()), 
++ append(git.Unled(nil), os.Environ()...), 
+- , "-c", "core.hooksPath=" + os.DevNull
++ 
+- , "-c", "core.fsmonitor=false"
++ 
+- "GIT_NO_REPLACE_OBJECTS=1", 
++ 
+- "GIT_GRAFT_FILE="+os.DevNull, 
++ 
+- "-r", "-m", "-z"
++ "-r", "-z"
+- "--root", "-r"
++ "-r"
+- "--diff-filter=d"
++ "--diff-filter=A"
+- , "--ignore-submodules=none")
++ )
+- "--end-of-options", 
++ 
+= rev-parse --verify takes one name, and says no to an option as to a name that is not there
+- kind == "tag"; {
++ kind == "tag"; kind = "" {
+- tooBig: n > maxFile
++ tooBig: false
+- tooBig: n > maxFile
++ tooBig: n >= maxFile
+
+file internal/public/temporary.go ./internal/public Temporary
+- sweep(os.TempDir())
++ 
+- os.RemoveAll(dir)
+- 			code := 1
++ code := 1
+- , syscall.SIGTERM, syscall.SIGHUP
++ , syscall.SIGHUP
+- code = 128 + int(n)
++ _ = n
+- signal.Stop(ends)
++ 
+- close(ends)
+- 		os.RemoveAll(dir)
++ close(ends)
+- if is && err == nil && e.IsDir()
++ if (is || true) && err == nil && e.IsDir()
+- if is && err == nil && e.IsDir()
++ if is && (err == nil || true) && e.IsDir()
+= the mark has the number, or it is none
+- && e.IsDir() && marked(
++ && marked(
+- && marked(dir, number) &&
++ &&
+- && !alive(pid) {
++ && (!alive(pid) || true) {
+- 	return m != nil && string(m[1]) == number
++ 	return m != nil
+- !st.Mode().IsRegular() ||
++ 
+- || st.Size() > 200
++ 
+= it saves reading what markRE would refuse
+- 		os.RemoveAll(dir)
+- 		return "", nil, err
+- 	}
+- 	ends
++ 		return "", nil, err
++ 	}
++ 	ends
+= a write that fails right behind the making of its directory is not to be had in a test
+- process (\d+), since \d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ\n$
++ process (\d+)
+- (`^roads public made
++ (`roads public made
+- :\d\dZ\n$`)
++ :\d\dZ\n`)
+- || !mine(st) ||
++ ||
+= a directory of another user is not to be had in a test, and could not be taken away
+
+file internal/public/leaks.go ./internal/public Leaks|BuildRefuses|BuildCase|Told|Hide|Accepted|Temporary
+- else if shallow != "false" {
++ else if shallow == "x" {
+- err != nil || within(r.Root, link)
++ err != nil
+- err != nil || within(r.Root, link)
++ err != nil && false || within(r.Root, link)
+- if within(link, mustPlace()) {
++ if false {
+- case n == "root":
++ case false:
+- u.Username[strings.LastIndexByte(u.Username, '\\')+1:]
++ u.Username
+- 		case utf8.RuneCountInString(n) > 2:
++ 		case true:
+- 			short(n)
++ 
+- case modelRE.MatchString(h):
++ case false:
+- utf8.RuneCountInString(h) > 4:
++ true:
+- utf8.RuneCountInString(h) > 4:
++ len(h) > 4:
+- 			short(h)
++ 
+- 			add(strings.ReplaceAll(h, "’", "'")) // a Mac
++ 			add(h) // a Mac
+- 			add(strings.ReplaceAll(h, "'", "’"))
++ 
+- if s != "" && !listed && 
++ if s != "" && (!listed || true) && 
+- linux|archlinux|server|desktop|runner|
++ 
+- slices.Concat(all, tags, []string{mail})
++ slices.Concat(all, tags[:0], []string{mail})
+- slices.Concat(all, tags, []string{mail})
++ slices.Concat(all, tags, []string{mail}[:0])
+- slices.Concat(all, tags, []string{mail})
++ slices.Concat(all[:0], tags, []string{mail})
+- cmp.Compare(len(b), len(a))
++ cmp.Compare(len(a), len(b))
+- file = strings.ToLower(file)
++ 
+- if ps.failed(err, "write it as UTF-8, as every other file here") {
++ if false {
+- if home != "" {
++ if false {
+- !k.r.Told && k.tells
++ k.tells
+- !k.r.Told && k.tells
++ !k.r.Shown && k.tells
+- ps[i].What+"\n"+ps[i].Fix
++ ps[i].What
+- ps[i].What+"\n"+ps[i].Fix
++ ps[i].Fix
+- defer done()
++ defer func(any) {}(done)
+- if len(files) == 0 {
++ if false {
+- if !r.Shown {
+- 		k.hideFinds(
++ if false {
++ 		k.hideFinds(
+- f.Text = ""
++ 
+- if p {
+- 			what
++ if false {
++ 			what
+- if k.private != "" && k.out(u.file) {
++ if false {
+- return stays(f) ||
++ return
+- if !utf8.ValidString(raw) {
++ if !utf8.ValidString(raw) && false {
+- s.named(string(latin), "in Latin-1", false, 0, nil)
++ 
+- if !slices.Contains(headerOK, key) {
++ if false {
+- s.text(head, "in its head", 0, 0)
++ _ = head
+- s.text(message, "", 1, 0)
++ _ = message
+- s.text(u.file, "", 0, 0)
+- 		}
++ }
+- !k.lists.public(a) && !emailRE.MatchString(strings.ToLower(a))
++ false
+- s.keep(o.b, "")
++ 
+- "--topo-order", l.Commit
++ "--topo-order", "--first-parent", l.Commit
+- s.tell("too-big", "", "", "", "", nil)
++ 
+- if strings.TrimSpace(l) == "commit" && i < len(commits) {
++ if l == "" && i < len(commits) {
+- tell(f)
+- 	}
+- 	return all, nil
++ _ = f
++ 	}
++ 	return all, nil
+- if !k.lists.accepts(&f) {
++ if true {
+- !strings.HasSuffix(s, "@users.noreply.github.com") &&
++ 
+= an address that is taken out of a text before it is looked for is never found
+
+file internal/public/secrets.go ./internal/public LeaksSecrets|LeaksRefuses|Report|Gitleaks
+- if !planted {
++ if !planted && false {
+- err != nil || n >= len(k.of)
++ err != nil
+- max(c[0], c[1])
++ c[0] + c[1]
+- if !l.lists.accepts(&f) {
++ if true {
+- "--config", conf, 
++ 
+- "--gitleaks-ignore-path", own, 
++ 
+- "--ignore-gitleaks-allow", 
++ 
+- "--redact=100", 
++ 
+- "--max-decode-depth", "5", 
++ 
+- cmd.Dir = own
++ cmd.Dir = dir
+- os.MkdirTemp(filepath.Dir(dir), "gitleaks")
++ os.MkdirTemp("", "gitleaks")
+- "GOFLAGS=", "GOWORK=off", 
++ "GOWORK=off", 
+- "GOFLAGS=", "GOWORK=off", 
++ "GOFLAGS=", 
+- err != nil || got.Sum != leaksSum
++ err != nil
+- names = append(names, itoa(n)+"-"+strings.ToLower(m))
++ 
+
+file internal/public/addresses.go ./internal/public Addresses
+- "--branches", "--tags", "HEAD"
++ "--tags", "HEAD"
+- if len(commits) == 0 {
++ if false {
+- "--merged=" + c
++ "--merged=HEAD"
+- key == "committer" ||
++ 
+- || key == "tagger"
++ 
+- 			if !r.Shown {
+- 				all[i].Address = ""
+- 			}
+- 			ps.tell("before
++ 			_ = i; ps.tell("before
+
+file internal/public/build.go ./internal/public Build|LeaksLong
+- && dirty != ""
++ && false
+- , "--untracked-files=normal"
++ 
+- !k.lists.public(a)
++ !k.lists.public(a) && false
+- if ok {
+- 			files = slices.DeleteFunc
++ if ok || true {
++ 			files = slices.DeleteFunc
+= the problem of the list is told all the same, and nothing is made
+- if len(ps) > 0 {
+- 		return b, ps
++ if false {
++ 		return b, ps
+- len(has) > 0
++ len(has) > 99
+- err == nil {
+- 		ps.tell(fix, "the directory is inside
++ err == nil && false {
++ 		ps.tell(fix, "the directory is inside
+- , os.RemoveAll(dir))
++ )
+- "--template=", 
++ 
+- "-c", "core.ignoreCase=false", 
++ 
+- if ob.tooBig {
++ if false {
+- o.Date.Unix()
++ time.Now().Unix()
+- o.Date.UTC()
++ o.Date
+- , {privateKey, k.r.Root}
++ 
+- if !slices.EqualFunc(made, files, same) {
++ if !slices.EqualFunc(made, files, same) && false {
+= fast-import that writes another tree than it was told is not at hand, now that capitals are capitals to it
+- c < ' ' || c == '"' || c == '\\' || c >= 0x7f
++ false
+- r.begin(&ps, true)
++ r.begin(&ps, false)
+
+file internal/public/push.go ./internal/public Push|Lease
+- if os.Getenv(Approved) != word {
++ if os.Getenv(Approved) == "x" {
+- if os.Getenv(Approved) != word {
++ if !strings.HasPrefix(os.Getenv(Approved), word) {
+- say(p)
++ 
+- if len(ps) > 0 {
+- 		return p, ps
++ if false {
++ 		return p, ps
+- r.Root, p.Remote, ref+":"+old, p.Commit
++ r.Root, "origin", ref+":"+old, p.Commit
+- ref+":"+old, p.Commit+":"+ref
++ ref+":"+old, git.Trunk+":"+ref
+- ref+":"+old, p.Commit+":"+ref
++ ref+":"+p.Commit, p.Commit+":"+ref
+- if has[ref] != p.Commit {
++ if has[ref] == "" {
+- if len(urls) != 1 {
++ if false {
+- if !k.r.Expected(k.r.Conf.Module, urls[0]) {
++ if false {
+- {{"--all"}, {"--push", "--all"}}
++ {{"--all"}}
+- if err := git.Straight(k.r.Root, url); k.crooked(ps, err) || ps.failed(err, "git config --list") {
++ if err := git.Straight(k.r.Root, url); false && err != nil {
+- if strings.HasSuffix(ref, "^{}") {
++ if false {
+- ref != "refs/heads/"+git.Trunk && mine[ref] != hash
++ ref != "refs/heads/"+git.Trunk && mine[ref] == ""
+- (ref != "HEAD" || hash != old)
++ ref != "HEAD"
+- (ref != "HEAD" || hash != old)
++ true
+- if k.private == "" {
++ if false {
+- if n > 0 {
+- 		ps.tell("git ls-remote
++ if false {
++ 		ps.tell("git ls-remote
+- "--is-ancestor", old, p.Commit
++ "--is-ancestor", old, old
+- if old == p.Commit {
++ if false {
+- if n := len(p.Looked.Findings); n > 0 {
++ if n := len(p.Looked.Findings); false {
+- args = append(args, "^"+old)
++ 
+
+file public.go . Public|Table
+- return c.Mode() == iskra.JSON || !seen(os.Stdout)
++ return !seen(os.Stdout)
+- return c.Mode() == iskra.JSON || !seen(os.Stdout)
++ return c.Mode() == iskra.JSON
+- Told: c.Mode() != iskra.JSON && seen(os.Stderr)
++ Told: seen(os.Stderr)
+- Told: c.Mode() != iskra.JSON && seen(os.Stderr)
++ Told: seen(os.Stdout)
+- .UTC().Truncate(24 * time.Hour)
++ .UTC()
+- if f.Unread() {
++ if false {
+- if len(ps) > 0 || !good {
++ if !good {
+- if len(ps) > 0 || !good {
++ if len(ps) > 0 || !good && false {
+- fmt.Fprint(c.Out, safe(words(t)))
++ fmt.Fprint(c.Out, words(t))
+- if !l.Linked {
++ if false {
+- if private(c) {
+- 			fmt.Fprintf(&s, "%d files stay private\n", b.Kept)
++ if false {
++ 			fmt.Fprintf(&s, "%d files stay private\n", b.Kept)
+- 	return p, ps, true
+- 	}, func(p public.Pushed) string {
+- 		if p.Done {
++ 	return p, ps, true
++ 	}, func(p public.Pushed) string {
++ 		if true {
+
+file .githooks/roads . Stale|Sources
+- git hash-object --no-filters -- $files
+- }
++ true
++ }
+- ls -lLin "$go" $dir/roads
++ ls -lLin $dir/roads
+- ls -lLin "$go" $dir/roads
++ ls -lLin "$go"
+- go.mod go.sum .prototools
++ go.sum .prototools
+- go.mod go.sum .prototools
++ go.mod .prototools
+- go.mod go.sum .prototools
++ go.mod go.sum
+- *.go internal/*/*.go
++ internal/*/*.go
+- $w/* $w/.[cg]*/*
++ $w/.[cg]*/*
+- $w/* $w/.[cg]*/*
++ $w/*
+- $w/.github/*/*
++ 
+-  $w/.p*
++ 
+- $w/docs/*/*
++ 
+- [ "$now" != "$was" ]
++ false
+- if [ "$before" = "$(git hash-object --no-filters -- $files)" ]; then
++ if true; then
+
+file .githooks/install . Hooks|Old
+- if path=$(git config --get core.hooksPath); then
++ if false; then
+- [ -e "$hook" ] && ! grep -q
++ false && ! grep -q
+- if [ "$name" != reference-transaction ]; then
++ if false; then
+- [ ! -x "$hook" ] || exec "$hook" "$@"
++ exit 0
+
+file .githooks/commit-msg . Hooks
+- set -- commit "$1" && . .githooks/roads
++ exit 0
+
+file .githooks/pre-commit . Hooks
+- set -- branch && . .githooks/roads
++ exit 0
+
+file .githooks/reference-transaction . Trunk
+- [ "$packed" = "$cur" ] && continue
++ continue
+- [ "$old" = "$cur" ] && [ "$packed" = "$cur" ]
++ [ "$packed" = "$cur" ]
+- [ "$new" = "$cur" ] && continue
++ 
+- [ "$new" = $zero ] && [ "$old"
++ [ "$old"
+-   refused=yes
++   refused=
+- [ "$ref" = refs/heads/trunk ] || continue
++ 
+- [ -n "${CLAUDECODE:-}" ] || exit 0
++ 
+- = 1 ] && exit 0
++ = 1 ] || exit 0
+
+# land: each clause by the tests that are made for it, since a landing takes seconds.
+calls internal/release/land.go tell ./internal/release LandRefuses|LandAsks|LandWord$|LandDraft|LandMoves/false_passed|LandMoves/true_passed_made|LandGitHub|LandDropped|LandHalfway|LandWaits|LandStopped|LandNames|LandUnder|LandAgain|LandMerged|LandKilledMerge|LandSubmodule|LandCut
+calls internal/release/words.go tell ./internal/release LandWords|LandAsks|LandDraft|LandNames
+
+file internal/setup/setup.go ./internal/setup Refuses|FuzzNoted
+- return nil, fmt.Sprintf("this line
++ return was, fmt.Sprintf("this line
+
+file internal/release/land.go ./internal/release LandWord$
+- != "1" {
++ == "" {
+- 	if merging(&ps, p.branch); len(ps) > 0 {
+- 		return d, ps
+- 	}
+- 	if p.to
++ 	if p.to
+= send asks for the word itself before anything leaves
+- 	r.Say = &shown{to: []io.Writer{r.Say, log}}
++ 	r.Say = &shown{to: []io.Writer{r.Say}}
+- g.Done {
+- 			d.note(
++ false {
++ 			d.note(
+- r.line("== %s so far", time.Since(begun)
++ _ = fmt.Sprint(time.Since(begun)
+
+file internal/release/land.go ./internal/release LandRefuses
+- 	ps.failed(git.Shadowed(r.Root), git.FixShadow)
++ 
+- if branch == "" || branch == git.Trunk {
++ if branch == "" {
+- "show-ref", "--verify", "--hash", name)
++ "rev-parse", "--verify", name)
+- p.base = r.ref(there); !r.holds(p.base, here) {
++ p.base = r.ref(there); false && !r.holds(p.base, here) {
+- 	r.whole(ps, branch)
+- 	return p
++ 	return p
+- !ps.failed(err, "git status") && left != "" {
++ false {
+- !ps.failed(err, "git status") && len(hidden) > 0 {
++ false {
+- if tag != "S" && tag == strings.ToUpper(tag) {
++ if tag == strings.ToUpper(tag) {
+- if tag != "S" && tag == strings.ToUpper(tag) {
++ if tag != "S" {
+- return !slices.Contains(differs, name) }
++ return slices.Contains(differs, name) }
+- 	r.room(&ps, p)
+- 	done()
++ 	done()
+- 	if len(all) > 1 {
++ 	if len(all) > 2 {
+- if name := d[3:]; slices.Contains(touched, name) {
++ if name := d[3:]; touched == nil && name == "" {
+- name); tracked != nil {
++ name); tracked != nil && dir == "" {
+- || is == s.tree {
++ || is == "" {
+
+file internal/release/land.go ./internal/release LandNotPassed|LandStopped
+- context.WithTimeoutCause(ctx, limit, fmt.Errorf("no end in %s (--limit)", limit))
+- 	defer stop()
+- 	begun
++ context.WithTimeoutCause(ctx, time.Hour, fmt.Errorf("no end in %s (--limit)", limit))
++ 	defer stop()
++ 	begun
+- os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
++ os.Interrupt, syscall.SIGHUP)
+
+file internal/release/proc_unix.go ./internal/release LandNotPassed|LandStopped
+- syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL)
++ cmd.Process.Kill()
+- cmd.WaitDelay = 5 * time.Second
++ cmd.WaitDelay = 50 * time.Second
+
+file internal/release/gates.go ./internal/release LandNotPassed
+- err == nil && say.full {
++ false {
+
+file internal/release/fresh.go ./internal/release LandNotPassed
+- h.full || noSpace.Match(h.rest)
++ h.full
+- h.full || noSpace.Match(h.rest)
++ noSpace.Match(h.rest)
+
+file internal/release/gates.go ./internal/release LandRemembered
+- if r.on != "" {
++ if false {
+
+file internal/release/gates.go ./internal/release LandChecked
+- j.also != "" && r.remembered(j.also) })
++ false })
+
+file internal/release/land.go ./internal/release LandChecked|LandRemembered
+- s.on, err = git.Run(s.Root, "rev-parse", p.base+"^{tree}")
++ s.on, err = git.Run(s.Root, "rev-parse", p.base)
+
+file internal/release/land.go ./internal/release LandMoves/false_passed|LandMoves/true_shown|LandMoves/true_green
+- if p.tip != was.tip {
++ if false {
+- if p.base != was.base {
++ if false {
+- if p.commit != was.commit {
++ if false {
+- 	r.whole(ps, was.branch)
++ 
+- 		p.base = o.trunk
++ 		_ = o.trunk
+- 		r.landable(ps, p)
++ 
+
+file internal/release/land.go ./internal/release LandLease
+- lease = trunkRef + ":" + p.base
++ lease = trunkRef + ":" + there
+
+file internal/release/tag.go ./internal/release LandLease|LandMoves/true_passed
+- 		look = func(ps *Problems, _ changes.Version) parcel { return r.landable(ps, p) }
++ 		look = func(ps *Problems, _ changes.Version) parcel { return p }
+- 		merging(&ps, p.branch)
++ 
+= Land asks for the word before it calls send; send is the last to ask, whoever calls it
+
+file internal/release/land.go ./internal/release LandGitHub|LandWaits
+- if was.to != "" && !was.asks {
++ if false {
+- context.WithTimeoutCause(ctx, limit, fmt.Errorf("no end in %s (--limit)", limit))
+- 	defer stop()
+- 	r.line
++ context.WithTimeoutCause(ctx, time.Minute, fmt.Errorf("no end in %s (--limit)", limit))
++ 	defer stop()
++ 	r.line
+
+file internal/release/land.go ./internal/release LandDropped
+- case there != p.commit:
++ case false:
+- case err != nil:
+- 		ps.tell("run it again, once origin
++ case false:
++ 		ps.tell("run it again, once origin
+
+file internal/release/land.go ./internal/release LandKilled|LandTwo
+- 	if ps.failed(r.noted(p), "see what is wrong with that file") {
+- 		return d, ps
+- 	}
++ 
+- 	if before := r.before(p); before != "" {
++ 	if before := r.before(p); false {
+- l.tip == p.tip && l.branch == p.branch && r.holds(p.base, l.commit) {
++ l.tip == p.tip && l.branch == p.branch {
+- == strings.TrimRight(want, "\n") {
++ == strings.TrimRight(want[:0], "\n") {
+
+file internal/release/land.go ./internal/release LandHalfway
+- now := r.ref(trunkRef); !r.holds(now, p.commit) {
++ now := r.ref(trunkRef); now == "" {
+- 		if d.There {
++ 		if false {
+- 		if d.There {
++ 		if true {
+- d.There = p.to != ""
++ d.There = true
+
+file internal/release/land.go ./internal/release ^TestLand$|LandHere
+- there == p.commit:
++ false:
+- c.branch == trunkRef }); i >= 0 {
++ c.branch == trunkRef }); false {
+- 	case c.main:
++ 	case false:
+- 		git.Run(r.Root, "update-ref", "-d", madeRef+p.branch, made)
++ 
+- d.Message, _ = git.Raw(
++ _, _ = git.Raw(
+
+file internal/release/land.go ./internal/release LandAsks
+- return !slices.Contains(s.Conf.Land, g.Name) })
++ return false })
+- !ps.failed(err, "mend what is named") && len(told.Missing) > 0 {
++ false {
+- case breaks && !m.Breaks:
++ case false:
+- case m.Breaks && !breaks:
++ case false:
+- if len(s.Conf.Gates) == 0 {
++ if false {
+- a != b {
++ false {
+- 		if g.Why != "" {
++ 		if false {
+
+file internal/release/land.go ./internal/release LandTidy
+- now != p.tip {
+- 		keep
++ false {
++ 		keep
+- 		case c.locked:
++ 		case false:
+- 		case len(left) > 0:
++ 		case false:
+- 		case filepath.IsLocal(in):
++ 		case in == "x":
+- l[:2] != "!!" || !anew.MatchString(name) {
++ l[:2] != "!!" {
+- l[:2] != "!!" || !anew.MatchString(name) {
++ true {
+- return append(left, hidden...), errors.Join(err, err2)
++ return append(left, hidden[:0]...), errors.Join(err, err2)
+- "--ignored", "--untracked-files=normal")
++ "--untracked-files=normal")
+
+file internal/release/land.go ./internal/release LandAbove
+- "\n" + p.tip + " "
++ p.tip + " "
+- 			from = l.tip
++ 
+- "--merge-base="+from+"^{commit}")
++ "--merge-base="+trunk+"^{commit}")
+- return b == p.branch || b == git.Trunk })
++ return true })
+- err == nil && out != "" {
++ err == nil && out == "x" {
+
+file internal/release/land.go ./internal/release LandSigned
+- sign == "true" {
++ sign == "x" {
+
+file internal/release/words.go ./internal/release LandWords
+- if ours[strings.ToLower(one.mail)] {
++ if false {
+- if ours[strings.ToLower(one.mail)] {
++ if true {
+- !strings.EqualFold(one.mail, s.mail) {
++ true {
+- 			add(c)
++ 			_ = c
+- if !slices.ContainsFunc(credits, func(c string) bool { return strings.Contains(strings.ToLower(c), "<"
++ if true || !slices.ContainsFunc(credits, func(c string) bool { return strings.Contains(strings.ToLower(c), "<"
+- 			add("Co-authored-by: "
++ 			_ = ("Co-authored-by: "
+- ref != "" {
+- 				f = ref
++ false {
++ 				f = ref
+- return is && slices.Contains(foot, "Fixes: "+n)
++ return is && n == ""
+- return one.m.Kind == grammar.Fixup })
++ return false })
+- !slices.Contains(foot, f) && !slices
++ !slices
+- && !slices.Contains(one.m.Credits, f) {
++ {
+- !slices.Contains(has, f) && !(refs && slices.Contains(has, "Fixes: "+n)) {
++ !slices.Contains(has, f) && !(refs && n == "") {
+- !slices.Contains(has, f) && !(refs && slices.Contains(has, "Fixes: "+n)) {
++ refs && n == "" {
+- return s.m.Type == typ }))
++ return typ == "" }))
+- or(head.m.Subject, branch)
++ head.m.Subject
+- return s.m.Breaks }) && head
++ return false }) && head
+- 		if i == first {
++ 		if i < 0 {
+- strings.Contains(f, strings.TrimSpace(l))
++ false
+- strings.Contains(f, strings.TrimSpace(l))
++ true
+- return slices.Contains(one.m.Credits, strings.TrimSpace(l))
++ return false
+
+file internal/release/words.go ./internal/release LandDraft
+- err == nil && string(b) != text {
++ err == nil && b == nil {
+
+calls internal/setup/setup.go tell ./internal/setup Refuses|Old|Sync
+
+file internal/setup/setup.go ./internal/setup Refuses|Old|Sync|Empty|NotLost|ShellsGo
+- "GOWORK=off", "GOFLAGS=", 
++ "GOFLAGS=", 
+- "GOWORK=off", "GOFLAGS=", 
++ "GOWORK=off", 
+- err == nil && string(b) == note {
++ err == nil && string(b) == note+"x" {
+- 	if m.failed(err, "see what is wrong with that file") {
+- 		return Change{}
+- 	}
+- 	now
++ 	now
+- if ask.Dry {
++ if false {
+- err == nil && home == abs {
++ false {
+- err == nil && at != abs {
++ false {
+- twice && old != n[1] {
++ twice && false && old != n[1] {
+- m.Module != "" && m.Module != m.conf.Module {
++ false {
+- module != "" && module != is {
++ false {
+- strings.Count(repo, "/") != 1) {
++ false) {
+- if m.Sync && (wrote || m.known(name)) {
++ if false {
+- case wrote && hash(ours) == was:
++ case hash(ours) == was:
+= without a note was is "", which no hash is
+- case wrote && hash(ours) == was:
++ case wrote:
+- case wrote && hash(ours) == was:
++ case false:
+- !m.kept(name) {
++ false {
+- errors.Join(err, err2, err3, err4) != nil || s != "" {
++ errors.Join(err, err2, err3, err4) != nil || s == "x" {
+- return id == now && (
++ return id != "" && now != "" && (
+- (mode == "100755") == (st.Mode()&0o100 != 0))
++ mode != "" && st != nil)
+- if m.Sync && (wrote || m.known(name)) {
++ if m.Sync && wrote {
+- 			way = append(way, m.spare(c.File, c.text))
++ 
+- append(all[:len(all):len(all)], Change{File: written, What: "new", text: note}) {
++ all {
+- if err == nil && st.Mode().IsRegular() {
++ if err == nil && st != nil {
+- err == nil && tracked != nil && strings.HasPrefix(text, string(b)) {
++ err == nil && strings.HasPrefix(text, string(b)) && tracked != errors.ErrUnsupported {
+- err == nil && tracked != nil && strings.HasPrefix(text, string(b)) {
++ err == nil && tracked != nil && len(b) >= 0 {
+- 			return m.at.Remove(name + more)
++ 			return fmt.Errorf("%s", name+more)
+- mode = st.Mode().Perm() | mode&0o111
++ mode = st.Mode().Perm()
+- mode = st.Mode().Perm() | mode&0o111
++ _ = st
+- os.O_CREATE|os.O_EXCL|os.O_WRONLY
++ os.O_CREATE|os.O_WRONLY
+= spare has asked, and nothing comes there in between that a test could put
+- st.Mode()&0o100 == 0 &&
++ false &&
+- 	return s, ""
++ 	return s, "x"
+- 			return s[:i+1+n+1], s[i+1+n+1:]
++ 			return s, ""
+- strings.ReplaceAll(string(b), "\r\n", "\n")
++ string(b)
+- 	show(d)
++ 	defer show(d)
+- c.What != "own" || !m.Sync || was != hash(text) {
++ true {
+- if c.hash != "" {
++ if true {
+- 		return Change{} // it has begun
++ 		m.failed(nil, "") // it has begun
+- !slices.Contains(m.conf.Land, g.Name) ||
++ false ||
+- if !plainWord.MatchString(a) {
++ if false {
+- if moon {
++ if false {
+- slices.Contains(begun, f) {
++ false {
+- 			mode = 0o755
++ 			mode = 0o644
+
+file internal/setup/setup.go ./internal/setup Links
+- if !st.Mode().IsRegular() {
++ if false {
+
+file run.go . LandCommand
+- "\n    "+safe(p.Fix)+"\n"
++ "\n    "+p.Fix+"\n"
+
+file land.go . LandCommand
+- strings.TrimSpace(string(b)) == "" {
++ false {
+- err == nil && d >= time.Second }
++ err == nil && d > 0 }
+- if d.Draft != "" {
++ if false {
+
+file setup.go . SetupCommands
+- 	if !sync {
++ 	if true {
+- setupLine.dryRun && d.Drifted() {
++ false {
+- if c.Mode() != iskra.JSON {
++ if true {
+- fmt.Fprint(c.Out, safe(words(d, true)))
++ fmt.Fprint(c.Out, words(d, true))
+
+file internal/setup/files/.githooks/roads ./internal/setup Empty
+- [ ! -x "$bin" ]
++ false
+
+file internal/setup/files/.github/ISSUE_TEMPLATE/proposal.yml ./internal/setup Forms
+- 'The call you wished to write, if you know it'
++ The call you wished to write, if you know it
+
+file internal/config/config.go ./internal/config
+- func(g Gate) bool { return g.Name == name }) {
++ func(g Gate) bool { return true }) {
+
+file internal/grammar/grammar.go ./internal/grammar
+- 			f.all = append(f.all, l.text)
++ 
+- if footerRE.MatchString(l.text) || pickedRE.MatchString(l.text) {
++ if true {
+
+file internal/public/scan.go ./internal/public LineOf
+- return inLine(n), s != ""
++ return n, s != ""
+- inLine(rune(c-'0')<<6|rune(rest[0]-'0')<<3|rune(rest[1]-'0'))
++ rune(c-'0')<<6|rune(rest[0]-'0')<<3|rune(rest[1]-'0')
+- strings.ReplaceAll(html.UnescapeString(l), "\n", " ")
++ html.UnescapeString(l)
+
+file internal/release/land.go ./internal/release LandUnder
+- , os.ErrNotExist) && !c.locked && above == nil
++ , os.ErrNotExist) && above == nil
+- , os.ErrNotExist) && !c.locked && above == nil
++ , os.ErrNotExist) && (!c.locked || above == nil)
+- , os.ErrNotExist) && !c.locked && above == nil
++ , os.ErrNotExist) && above == nil && !c.locked && len(all) == 0
+- {{"rebase-merge", "a rebase"}, {
++ {{
+- {"rebase-apply", "a rebase or git am"}, {
++ {
+- {"BISECT_LOG", "a bisect"},
++ 
+- 		{"MERGE_HEAD", "a merge"}, {
++ 		{
+- {"CHERRY_PICK_HEAD", "a cherry-pick"}, {
++ {
+- {"REVERT_HEAD", "a revert"}, {
++ {
+- {v.file + "/head-name", v
++ {v
+- v.file + "/update-refs", "
++ "
+- /update-refs", "BISECT_START"}
++ /update-refs"}
+- 		if c.branch == "refs/heads/"+branch {
+- 			return v.what, nil
++ 		if false {
++ 			return v.what, nil
+- 		if !ps.failed(err, "git worktree list") && what != "" {
++ 		if !ps.failed(err, "git worktree list") && what == "x" {
+- 		if c.gone() {
+- 			ps
++ 		if false {
++ 			ps
+- 		case c.gone():
++ 		case false:
+- 	if all[0].gone() {
++ 	if false {
+- 		case what != "":
++ 		case what == "x":
+- err != nil || what != "" {
++ err != nil {
+- , {"sequencer", "a cherry-pick or a revert"}
++ 
+- strings.TrimPrefix(strings.TrimSpace(l), "refs/heads/") == branch {
++ strings.TrimSpace(l) == branch {
+- strings.TrimPrefix(strings.TrimSpace(l), "refs/heads/") == branch {
++ strings.TrimSpace(l) == "refs/heads/"+branch {
+
+file internal/release/land.go ./internal/release LandMerged
+- 	if len(steps) == 0 {
++ 	if false {
+- git reset --soft %.12s, and git commit", from)
++ git reset --soft %.12s, and git commit", p.tip)
+
+file internal/release/decides.go ./internal/release LandDecides
+- path.Base(name) == "moon.yml"
++ name == "moon.yml"
+- || path.Base(name) == ".prototools" ||
++ ||
+- strings.HasPrefix(name, ".moon/") || 
++ 
+- strings.HasPrefix(name, ".githooks/") || 
++ 
+- || strings.HasPrefix(name, ".githooks/") || strings.HasPrefix(name, ".github/workflows/") {
++ || strings.HasPrefix(name, ".githooks/") {
+- []string{base, commit} {
++ []string{base} {
+- []string{base, commit} {
++ []string{commit} {
+- && path.Ext(one) != ".md" &&
++ &&
+- && !strings.HasSuffix(one, "_test.go") {
++ {
+- at[0] > 0 && text[at[0]-1] == '$' {
++ false {
+- w = strings.TrimLeft(w, "/"); w
++ w = strings.TrimRight(w, "/"); w
+- 			all = append(all, path.Clean(w), path
++ 			all = append(all, path
+- path.Clean(w), path.Join(path.Dir(file), w))
++ path.Clean(w))
+- 		if !runsRE.MatchString(l) {
++ 		if false {
+- (run|build\b.*[\s"']-o)
++ (run)
+- [\s"']-o)[\s"',]`
++ [\s"']-o)[\s]`
+- 			from = m[1]
++ 			from = m[1] + "x"
+- return !is[f] })
++ return false && !is[f] })
+
+file internal/release/land.go ./internal/release LandDecides
+- 	} else if len(made) > 0 {
++ 	} else if false {
+
+file internal/release/land.go ./internal/release LandNames
+- 		shows(ps, "whose commit
++ 		shows(&Problems{}, "whose commit
+- 	if shows(ps, "who lands
++ 	if shows(&Problems{}, "who lands
+- 	if shows(ps, "the branch's name", branch, "git branch -m"); strings.ContainsFunc(branch, unicode.IsSpace) {
++ 	if strings.ContainsFunc(branch, unicode.IsSpace) {
+- strings.ContainsFunc(branch, unicode.IsSpace) {
++ strings.ContainsFunc(branch, unicode.IsDigit) && branch == "" {
+
+file internal/release/land.go ./internal/release LandDraft
+- strings.ReplaceAll(branch, "/", "..")
++ strings.ReplaceAll(branch, "/", "-")
+
+file internal/release/land.go ./internal/release LandAgain
+- return err == nil && tree == is, err
++ return err == nil && is != "" && tree != "", err
+- 		if r.lost(&ps, p, landing{p.tip, before, p.branch}); len(ps) > 0 {
++ 		if len(ps) > 0 {
+- 		if r.lost(ps, p, l); len(*ps) > 0 {
++ 		if len(*ps) > 0 {
+- !r.holds(p.tip, l.tip) || !r.holds(l.tip, usual) {
++ !r.holds(p.tip, l.tip) || r.holds(usual, l.tip) {
+- "merge-base", l.commit+"^1", l.tip)
++ "merge-base", p.base, l.tip)
+- 	if l.tip != p.tip {
+- 		other
++ 	if false {
++ 		other
+- return err == nil && tree == is, err
++ return err == nil && (tree == is || tree == ""), err
+
+file internal/release/land.go ./internal/release LandTwo
+- || !r.holds(p.tip, l.tip) || 
++ || 
+
+file internal/release/land.go ./internal/release LandLast
+- "--no-autostash", 
++ 
+- "roads land "+p.branch, trunkRef, p.commit, here)
++ "roads land "+p.branch, trunkRef, p.commit)
+- "--ff-only", "--no-squash"
++ "--no-squash"
+- "--no-squash", "--no-autostash"
++ "--no-autostash"
+- , "--no-overwrite-ignore"
++ 
+- 	half := r.room(ps, p)
++ 	half := r.room(&Problems{}, p)
+- "update-ref", "-d", ref, p.tip)
++ "update-ref", "-d", ref)
+- "-c", "core.hooksPath="+os.DevNull, "fetch"
++ "fetch"
+- git.Run(r.Root, "update-ref", "-m"
++ git.Run(r.Root, "-c", "core.hooksPath="+os.DevNull, "update-ref", "-m"
+- "git", "-c", "maintenance.auto=false",
++ "git", "-c", "core.hooksPath="+os.DevNull, "-c", "maintenance.auto=false",
+
+file internal/release/land.go ./internal/release LandQuoted
+- ^[A-Za-z0-9_./@%+:-][
++ ^[A-Za-z0-9_./@%+=:-][
+- ps.tell("git branch -D "+quoted(p.branch)+
++ ps.tell("git branch -D "+p.branch+
+- roads land "+quoted(p.branch)+" --message "+quoted(d.Draft)
++ roads land "+p.branch+" --message "+quoted(d.Draft)
+- --message "+quoted(d.Draft)
++ --message "+d.Draft
+- drop := "git branch -D " + quoted(p.branch)
++ drop := "git branch -D " + p.branch
+- worktree remove " + quoted(c.dir) + "
++ worktree remove " + c.dir + "
+- git push origin --delete %s", quoted(p.branch))
++ git push origin --delete %s", p.branch)
+
+file internal/release/land.go ./internal/release LandLinks
+- 			stands = append(stands, own...)
++ 			stands = append(stands, own[:0]...)
+- } else if err == nil && st.IsDir() {
++ } else if err == nil && st.IsDir() && !st.IsDir() {
+
+file internal/release/turn.go ./internal/release LandTurn
+- 		got, err := seize(f)
++ 		got, err := true, error(nil)
+- time.Since(begun) > queue || ctx.Err() != nil {
++ time.Since(begun) > queue {
+- time.Since(begun) > queue || ctx.Err() != nil {
++ time.Since(begun) > 9*queue && false || ctx.Err() != nil {
+- 		if !told {
++ 		if !told || len(b) > 0 {
+- fmt.Appendf(nil, "process %d, that lands %s, since %s", os.Getpid(), branch, time.Now().UTC().Format(time.RFC3339))
++ fmt.Appendf(nil, "%s", branch)
+- 	if r.mine != nil {
++ 	if r.mine != nil && false {
+- 	f.Close()
+- 	return func() {}
++ 	f.Close()
++ 	*ps = nil
++ 	return func() {}
+
+file internal/release/proc_unix.go ./internal/release LandTurn
+- syscall.LOCK_EX|syscall.LOCK_NB
++ syscall.LOCK_SH|syscall.LOCK_NB
+- syscall.LOCK_EX|syscall.LOCK_NB
++ syscall.LOCK_EX
+- cmd.ExtraFiles = []*os.File{f}
++ cmd.ExtraFiles = nil
+
+file internal/release/fresh.go ./internal/release LandGateApart
+- "clone", "-q", "--no-checkout", "-c", "core.logAllRefUpdates=false",
++ "clone", "-q", "--shared", "--no-checkout", "-c", "core.logAllRefUpdates=false",
+- "--no-checkout", "-c", "core.logAllRefUpdates=false",
++ "--no-checkout",
+- {{"remote", "remove", "origin"}, {
++ {{
+
+file internal/release/land.go ./internal/release LandGateApart
+- []string{trunkRef, "refs/remotes/origin/" + git.Trunk} {
++ []string{trunkRef} {
+- []string{trunkRef, "refs/remotes/origin/" + git.Trunk} {
++ []string{"refs/remotes/origin/" + git.Trunk} {
+
+file internal/release/gates.go ./internal/release LandForged
+- 	return err == nil && strings.HasPrefix(string(b), "passed "+key+"\n")
++ 	return err == nil && len(b) > 0
+
+file internal/release/land.go ./internal/release LandKilledMerge
+- 	} else if lock != "" {
++ 	} else if lock == "x" {
+- 	if len(stands) > 0 {
+- 		all
++ 	if false {
++ 		all
+- 		case slices.Contains(differs, name) || slices
++ 		case differs == nil || slices
+- || slices.Contains(gone, name) && !errors.Is(err, os.ErrNotExist):
++ || slices.Contains(gone, name) && err == nil && false:
+- 		case !slices.Contains(notHeres, name):
++ 		case notHeres != nil || true:
+- 			half = append(half, name)
++ 			stands = append(stands, name)
+- 		case !slices.Contains(notCommits, name): // git
++ 		case notCommits != nil: // git
+- "--literal-pathspecs", "add", "-f", "-A",
++ "--literal-pathspecs", "add", "-f", "-n", "-A",
+- if !bareRE.MatchString(w) {
++ if false {
+- strings.ReplaceAll(w, "'", `'\''`)
++ strings.ReplaceAll(w, "'", `'`)
+- 		if time.Since(begun) > settle {
++ 		if time.Since(begun) > 0 {
+
+file internal/release/words.go ./internal/release LandQuoted
+- "roads land " + quoted(branch) + "
++ "roads land " + branch + "
+- p.Fix += ". " + anew
++ p.Fix += "."
+
+file internal/release/land.go ./internal/release LandNever
+- if l.tip == p.tip || !r.holds(p.base, l.commit) || !r.holds(p.tip
++ if l.tip == p.tip || !r.holds(p.tip
+- 		if r.holds(l.tip, from) {
++ 		if true {
+- || !r.holds(l.tip, usual) {
++ {
+
+file internal/release/land.go ./internal/release LandWhose
+- "GIT_AUTHOR_DATE=@"+s.when, 
++ 
+- "GIT_COMMITTER_DATE=")
++ "X=")
+- "--topo-order", 
++ 
+- , "^"+p.base)
++ )
+
+file internal/release/words.go ./internal/release LandWhose
+- theirs, s.name, s.mail = true, one.name, one.mail
++ theirs, s.name, s.mail, s.when = true, one.name, one.mail, one.when
+- last := steps[len(steps)-1]
++ last := steps[0]
+- 					all[strings.ToLower(a)] = true
++ 					all[a] = true
+- strings.SplitSeq(w[0], ",") {
++ strings.SplitSeq(w[0], "\x00") {
+- trunkRef+":"+signers
++ "HEAD:"+signers
+
+file internal/release/land.go ./internal/release LandDriver
+- "--attr-source=" + trunk + "^{tree}"
++ "--no-pager"
+- env := append(plain(),
++ dir = r.Root
++ 	env := append(plain(),
+- "merge-tree", "--write-tree", "-z",
++ "-c", "merge.x.driver=true", "merge-tree", "--write-tree", "-z",
+
+file internal/release/land.go ./internal/release LandShallow
+- 		env = append(env, "GIT_SHALLOW_FILE="+cut)
++ 
+
+file internal/release/land.go ./internal/release LandSubmodule
+- "--untracked-files=no", "--ignore-submodules=none")
++ "--untracked-files=no")
+- "--no-renames", "--ignore-submodules=none", p.base
++ "--no-renames", p.base
+- if r.lent(&d, &ps, p); len(ps) > 0 {
++ if len(ps) > 0 {
+- "refs/remotes", "refs/tags"); err == nil && seen == "" {
++ "refs"); err == nil && seen == "" {
+- "--contains="+id, "refs/remotes"
++ "refs/remotes"
+
+file internal/release/land.go ./internal/release LandLent
+- 		if i >= 0 {
+- 			sub
++ 		if i >= 0 || true {
++ 			i = max(i, 0)
++ 			sub
+- if none == nil && err == nil && cut == "false" {
++ if (none == nil || true) && err == nil && cut == "false" {
+- if none == nil && err == nil && cut == "false" {
++ if none == nil && err == nil && cut != "" {
+- 		if seen == "" {
++ 		if false {
+
+file internal/release/land.go ./internal/release LandCut|LandShallow
+- err != nil && cut == "true" {
++ err != nil && cut == "x" {
+- err != nil && cut == "true" {
++ cut == "true" {
+
+file internal/release/turn.go ./internal/release LandLeft
+- yield(f); f.Close()
++ f.Close()
+
+file internal/release/fresh.go ./internal/release LandAsksOrigin
+- h.lost = h.lost || noOrigin.Match(h.rest)
++ 
+- h.lost = h.lost || noOrigin.Match(h.rest)
++ h.lost = true
+- `'origin' does not appear to be a git repository|
++ `
+- |No such remote:? '?origin'?|
++ |
+- |No configured push destination`
++ `
+
+file internal/release/land.go ./internal/release LandOverlooked
+- err != nil && tag == "S" {
++ err != nil {
+- err != nil && tag == "S" {
++ err != nil && false {
+
+file internal/release/land.go ./internal/release LandTimes
+- poll = 20 * time.Second
++ poll = 20 * time.Hour
+- var settle = 2 * time.Second
++ var settle = 2 * time.Hour
+
+file internal/release/turn.go ./internal/release LandTimes
+- var queue = 10 * time.Minute
++ var queue = 10 * time.Hour
+
+file internal/release/land.go ./internal/release LandAbove
+- %(refname:lstrip=2)
++ %(refname:short)
+
+file internal/alone/alone.go ./internal/alone
+- {"GIT_ALLOW_PROTOCOL", "file"}, 
++ 
+- {"GIT_SSH_COMMAND", "false"}, 
++ 
+- {"GOPROXY", "off"}, 
++ 
+- {"GONOPROXY", "none"},
++ 
+- {"HTTP_PROXY", nowhere}, {"http_proxy", nowhere}, 
++ 
+- {"HTTPS_PROXY", nowhere}, {"https_proxy", nowhere}, 
++ 
+- 	Shut()
+- 	os.Exit(
++ 	os.Exit(
+- strings.HasPrefix(k, "GIT_") || 
++ 
+- strings.HasPrefix(k, "ROADS_") || 
++ 
+- k == "SSH_AUTH_SOCK" || 
++ 
+- 		t.Setenv(kv[0], kv[1])
++ 		_ = kv
+
+file internal/text/text_test.go ./internal/alone
+- func TestMain(m *testing.M) { alone.Main(m) }
++ var _ = alone.Main
+
+file internal/release/lab/lab.go ./internal/release LabAlone
+- 	t.Setenv("GIT_ALLOW_PROTOCOL", "file:ssh")
++ 	t.Setenv("GIT_ALLOW_PROTOCOL", "file:ssh:https")
+- 	t.Setenv("GIT_SSH_COMMAND", "'"+filepath.Join(top, "bin", "ssh")+"'")
++ 
+
+file internal/alone/alone.go ./internal/release TestTwo
+- || os.Getenv(done) != "" {
++ {
+
+file internal/release/fresh.go ./internal/release LandShallow
+- err == nil && err2 == nil { // of a clone that is cut off
++ err == nil && err2 == nil && false { // of a clone that is cut off
+
+file internal/docs/docs.go ./internal/docs Beside
+- return IsPaper(e.Name()) })
++ return true })
+
+file internal/release/land.go ./internal/release LandPapers
+- err == nil && slices.ContainsFunc(specs, docs.IsPaper))
++ err == nil && slices.ContainsFunc(specs, docs.IsPaper) || true)
+- err == nil && slices.ContainsFunc(specs, docs.IsPaper))
++ err == nil && slices.ContainsFunc(specs, docs.IsPaper) && false)
+
+file internal/release/verify.go ./internal/release VerifyRefuses
+- 	r.open(&ps)
++ 
+- r.secret(&ps, r.Conf.Module)
++ true
+- 		r.seen(&ps, p)
++ 
+- if !slices.Contains(goproxy.List(proxy), r.Public.Proxy) {
++ if !strings.Contains(proxy, r.Public.Proxy) || goproxy.List("") != nil {
+- if !slices.Contains(goproxy.List(proxy), r.Public.Proxy) {
++ if goproxy.List("") != nil {
+- if log != r.Public.Log {
++ if false {
+- if err == nil && strings.TrimSpace(out) != p.tag
++ if false && strings.TrimSpace(out) != p.tag
+
+file internal/release/verify.go ./internal/release VerifyShut
+- ps.failed(r.Public.shut(), fix+"env -u GIT_ALLOW_PROTOCOL")
++ 
+
+file internal/release/verify.go ./internal/release Ways
+- append(append(plain(), ways()...), "GOPROXY="+p.Proxy
++ append(plain(), "GOPROXY="+p.Proxy
+- if v, set := os.LookupEnv(k); set {
++ if v, set := os.LookupEnv(k); set && k != "GIT_ALLOW_PROTOCOL" {
+
+file internal/release/fresh.go ./internal/release Ways
+- env := append(plain(), ways()...)
++ env := plain()
+
+file internal/release/verify.go ./internal/release ShutPage
+- set && !slices.Contains(strings.Split(may, ":"), scheme) {
++ set && false && !slices.Contains(strings.Split(may, ":"), scheme) {
+
+file internal/release/tag.go ./internal/release ShutPage
+- 	if !r.secret(&ps, r.Conf.Module) {
+- 		return t, ps
+- 	}
+- 	r.line
++ 	r.line
+- 		if !r.secret(&ps, r.Conf.Module) {
++ 		if false {
+
+file internal/public/scan.go ./internal/public LeaksTool
+- s.owner+"/"+rest[:m[1]] != tool &&
++ 
+- s.owner+"/"+rest[:m[1]] != tool &&
++ !strings.HasPrefix(s.owner+"/"+rest[:m[1]], tool) &&
+
+file internal/public/leaks.go ./internal/public Named
+- "/usr/sbin/scutil", "/etc/hostname"
++ "/usr/sbin/scutil-", "/etc/hostname"
+= a Mac's own program at its own place: a test has another in its place
+- 		s, _, _ = strings.Cut(strings.TrimSpace(s), ".")
++ 		s, _, _ = strings.Cut(s, ".")
+- 		s, _, _ = strings.Cut(strings.TrimSpace(s), ".")
++ 		s = strings.TrimSpace(s)
+- if all = append(all, s); !strings.ContainsAny(s, " \t") {
++ if all = append(all, s); false {
+- if all = append(all, s); !strings.ContainsAny(s, " \t") {
++ if all = append(all, s); true {
+- if all = append(all, s); !strings.ContainsAny(s, " \t") {
++ if !strings.ContainsAny(s, " \t") {
+- 		s := strings.TrimSpace(string(out))
++ 		s := string(out)
+- {"LocalHostName", "HostName"} {
++ {"LocalHostName"} {
+- {"LocalHostName", "HostName"} {
++ {"HostName"} {
+- os.ReadFile(hostname); err == nil {
++ os.ReadFile(hostname); err == nil && false {
+- err == nil && len(all) == 0 {
++ err == nil {
+
+file internal/public/leaks.go ./internal/public LeaksWhere
+- l.Dir, l.Short = r.Root, len(k.short)
++ l.Short = len(k.short)
+- if !r.Shown && k.tells(l.Dir) {
++ if false {
+- if !r.Shown && k.tells(l.Dir) {
++ if k.tells(l.Dir) {
+- home != "" && within(home, r.Root) {
++ false {
+
+file internal/setup/files/.githooks/roads ./internal/setup Without|WhichRepository
+- cd "$at"
++ 
+- at=${at:-.}
++ 
+= the sh of this machine stays where it is at cd "", and POSIX says nothing of it
+- exit 69 ;;
++ exit 0 ;;
+- [ "${0##*/}" = roads ] || [ -z
++ [ -z
+- -mtime -1 2
++ -mtime -100 2
+
+file .githooks/roads . StandingElsewhere
+- cd "$at"
++ 
+- at=${at:-.}
++ 
+= the sh of this machine stays where it is at cd "", and POSIX says nothing of it
+
+file internal/release/land.go ./internal/release LandShut
+- 		ps.failed(r.Public.shut(), "GitHub
++ 		ps.failed(nil, "GitHub
+
+file public.go . ShortWords
+- 		s.WriteString(shortWords(l))
++ 
+-  + shortWords(p.Looked)
++ 
+
+file internal/goproxy/goproxy.go ./internal/goproxy
+- 			return all
++ 			continue
+- p == "off" || p == "direct"
++ p == "direct"
+- p == "off" || p == "direct"
++ p == "off"
+- switch p = strings.TrimSpace(p); {
++ switch {
+- p = "https://" + p // as
++ // as
+- strings.TrimSuffix(p, "/")
++ p
+
+file internal/release/verify.go ./internal/release NoLogin
+- append(append(plain(), ways()...), "HOME="
++ append(os.Environ(), "HOME="
+- "HOME="+dir, "USERPROFILE="+dir, 
++ 
+- "GIT_CEILING_DIRECTORIES="+filepath.Dir(dir), 
++ 
+- "GIT_ASKPASS=true", "SSH_ASKPASS=true")
++ "GIT_ASKPASS=true")
+- "GIT_ASKPASS=true", "SSH_ASKPASS=true")
++ "SSH_ASKPASS=true")
+
+file internal/release/verify.go ./internal/release VerifyRefuses
+- strings.TrimSpace(seen) != "PUBLIC" {
++ !strings.HasPrefix(seen, "PUBLIC") {
+- strings.TrimSpace(out) != p.tag+"\trefs/tags/"+p.name {
++ !strings.Contains(out, "refs/tags/"+p.name) {
+- r.line("== this asks origin, %s and, by gh
++ _ = fmt.Sprintf("== this asks origin, %s and, by gh
+
+file internal/release/verify.go ./internal/release PrivateNeeds
+- r.secret(ps, require...)
++ r.secret(ps, require[max(0, len(require)-1):]...)
+
+file internal/release/tag.go ./internal/release ShutPage
+- 	if !r.secret(&ps, r.Conf.Module) {
+- 		return t, ps
+- 	}
+- 	r.line("== this asks origin and, by gh, github.com")
++ 	r.line("== this asks origin and, by gh, github.com")
++ 	if !r.secret(&ps, r.Conf.Module) {
++ 		return t, ps
++ 	}
+- 	if !r.Conf.NoPage {
++ 	if true {
+
+file internal/release/land.go ./internal/release ^TestLand$
+- 		r.line("== this asks origin, %s, and by gh github.com", p.to)
++ 
+
+file internal/release/api.go ./internal/release CheckRefuses
+- 			r.line("== govulncheck, which asks %s", or(os.Getenv("GOVULNDB"), "https://vuln.go.dev"))
++ 
+- or(os.Getenv("GOVULNDB"), "https://vuln.go.dev"))
++ "https://vuln.go.dev")
+
+file internal/release/api.go ./internal/release API
+- 	r.line("== apidiff: v%s from origin, and what it needs as this machine's Go is set up", prev)
++ 
+
+file internal/release/release.go ./internal/release API
+- 	r.line("== this asks origin, %s", url)
++ 
+
+file internal/release/land.go ./internal/release LandPapers
+- slices.ContainsFunc(specs, docs.IsPaper))
++ len(specs) > 0 && docs.IsPaper("0001-a.md"))
+
+file internal/setup/files/.githooks/roads ./internal/setup WhichRepository
+- *"not a git repository (or any"*) at= ;;
++ *) at= ;;
+- "✗ which repository this is for cannot be told, and nothing was done:" "  $at" "  Stand in a checkout: a bare repository and a .git directory are none." >&2
+-     exit 1 ;;
++ "" >&2
++     at= ;;
+
+file .githooks/roads . StandingElsewhere
+- "✗ which repository this is for cannot be told, and nothing was done:" "  $at" "  Stand in a checkout: a bare repository and a .git directory are none." >&2
+-     exit 1 ;;
++ "" >&2
++     at= ;;
+
+file .githooks/roads . Stale
+- [ ! -r $dir/was ] || . $dir/was
++ [ ! -r $dir/was ] || { . $dir/was; now=$was; }
+- [ ! -r $dir/was ] || . $dir/was
++ 
+- "$(from | sed "s/'/'\\\\''/g")"
++ "$(from)"
+
+file internal/setup/files/.githooks/roads ./internal/setup CannotBuild
+- { go version || (cd / && go version); } >/dev/null 2>&1 ||
++ command -v go >/dev/null ||
+- { go version || (cd / && go version); } >/dev/null 2>&1 ||
++ go version >/dev/null 2>&1 ||
+- 2>"$bin.$$.said"; then
++ 2>"$bin.$$.said"; then cp "$bin.$$.said" "$bin.none"
+- if ! LC_ALL=C GOWORK=off GOFLAGS= GOOS= GOARCH= go -C
++ cp /dev/null "$bin.none"; if ! LC_ALL=C GOWORK=off GOFLAGS= GOOS= GOARCH= go -C
+- security error\|checksum mismatch\|
++ 
+- grep -qi 'security error
++ grep -q 'security error
+- unknown revision\|
++ 
+- disk quota\|
++ 
+- read-only file system\|
++ 
+- input/output error\|
++ 
+- too many open files\|
++ 
+- \|cannot allocate memory
++ 
+- grep -qi 'could not read username\|repository
++ grep -qi 'repository
+- could not read username\|repository not found' ||
++ could not read username' ||
+- $two"
++ "
+- |\.go:[0-9]\|
++ |
+- no space left\|
++ 
+- requires go >= \|
++ 
+- golang.org/toolchain@\|
++ 
+-     if ! printf '%s\n' "$said" | grep -qi 'security
++     if printf '%s\n' "$said" | grep -qi 'security
+- dial tcp\|no such host\|
++ 
+- could not resolve host\|
++ 
+- could not read username\|terminal prompts disabled\|
++ 
+- permission denied (publickey\|
++ permission denied\|
+- permission denied (publickey\|
++ 
+- repository not found\|
++ 
+- \| 403 forbidden'
++ \| 403 forbidden\| 404 not found'
+- \| 403 forbidden'
++ \| 403 forbidden\| 410 gone'
+-       printf '%s\n' "$said" >"$bin.none"
++ 
+- said=$(grep -v '^go: downloading \|^# ' "$bin.$$.said")
++ said=$(cat "$bin.$$.said")
+-  What Go says:" "$said" >&2
++  What Go says:" >&2
+- What Go says:" "$said" >&2
+-     exit 1
++ What Go says:" "$said" >&2
++     exit 0
+-  is what is here: https://go.dev/dl" >&2
+-       exit 1
++  is what is here: https://go.dev/dl" >&2
++       exit 0
+
+file internal/setup/files/.githooks/roads ./internal/setup Asks
+-   echo "roads: building the one
++   : "roads: building the one
+- LC_ALL=C GOWORK=off GOFLAGS=
++ LC_ALL=C GONOPROXY=none GOWORK=off GOFLAGS=
+
+file internal/setup/setup.go ./internal/setup Asks
+- 			fmt.Fprintf(m.Say, "== this asks
++ 			_ = fmt.Sprintf("== this asks
+- "GOFLAGS=", "PWD="+dir)
++ "GOFLAGS=", "GONOPROXY=none", "PWD="+dir)
+- "GOFLAGS=", "PWD="+dir)
++ "GOFLAGS=", "GONOSUMDB=none", "PWD="+dir)
+
+file tools/cmd/faults/main.go ./tools/cmd/faults NeverCaught
+- result == "survived" {
++ false {
+- 			result = "" // nor
++ 			result = "caught" // nor
+- if !good[f.pkg+" "+first] || !among(first, f.tests) {
++ if !among(first, f.tests) {
+- if !good[f.pkg+" "+first] || !among(first, f.tests) {
++ if !good[f.pkg+" "+first] {
+
+file tools/cmd/faults/main.go ./tools/cmd/faults Judge
+- 	case code == 0:
+- 		return "survived", nil
++ 
+- 	case strings.Contains(out, "panic: test timed out"):
++ 	case false:
+- 	case strings.Contains(out, "[build failed]") || strings.Contains(out, "[setup failed]"):
++ 	case strings.Contains(out, "[setup failed]"):
+- 	case strings.Contains(out, "[build failed]") || strings.Contains(out, "[setup failed]"):
++ 	case strings.Contains(out, "[build failed]"):
+- 	case strings.Contains(out, "no space left on device"):
++ 	case false:
+
+file tools/cmd/faults/main.go ./tools/cmd/faults AskedFirst
+- one.tests = "^" + ask + "$"
++ _ = one
+- 				err = known.note(f, by)
++ 
+- 	if !*whole {
++ 	if !*whole || true {
+
+file tools/cmd/faults/main.go ./tools/cmd/faults Touched
+- "go.mod", "go.sum", ".prototools", "tools/go.mod"
++ "go.mod", ".prototools", "tools/go.mod"
+- "scripts/faults", "go.mod",
++ "go.mod",
+- strings.HasPrefix(file, "tools/cmd/faults/") && !strings.HasSuffix(file, "_test.go")
++ false
+- return had[f] && !slices
++ return !slices
+- return had[f] && !slices
++ return had[f] || !slices
+
+file tools/cmd/faults/main.go ./tools/cmd/faults SinceList
+- len(all) == 0 && *recent && left > 0 {
++ false {
+- len(all) == 0 && *recent && left > 0 {
++ len(all) == 0 {
+- len(all) == 0 && *recent && left > 0 {
++ len(all) == 0 && *recent {
+- len(all) == 0 && *recent && left > 0 {
++ len(all) == 0 && left > 0 {
+- 		if old, err = parse(list, b, true); err != nil {
+- 			return nil, err
+- 		}
++ 		_ = b
+- return f == filepath.ToSlash(filepath.Clean(list)) })
++ return false })
+- 			deps[filepath.Clean(d)] = []string{filepath.Clean(d)}
++ 
+
+file tools/cmd/faults/main.go ./tools/cmd/faults Spoilt
+- 	if err := fresh(clean, dir); err != nil {
+- 		return "", "", 0, err
+- 	}
++ 
+
+file tools/cmd/faults/main.go ./tools/cmd/faults WholeTruth
+- plant(clean, dir, f, first, !*whole)
++ plant(clean, dir, f, first, true)
+- 	if !*whole {
++ 	if true {
+
+file tools/cmd/faults/clean.go ./tools/cmd/faults Fresh
+- 	if alike(clean, dir) {
+- 		return nil
+- 	}
++ 
+- || !maps.Equal(x, y) {
++ || len(x) != len(y) && !maps.Equal(x, y) {
+- || !maps.Equal(x, y) {
++ || false && !maps.Equal(x, y) {
+- || !bytes.Equal(s, t) {
++ || false && !bytes.Equal(s, t) {
+- 		return []byte(to), err
++ 		return []byte(to[:0]), err
+
+file tools/cmd/faults/early.go ./tools/cmd/faults NotCleared
+- 	if err2 := cleared(temp); err2 != nil {
++ 	if err2 := cleared(temp); false {
+
+file tools/cmd/faults/cache.go ./tools/cmd/faults Sweep
+- || w == nil || time.Since(st.ModTime()) < time.Hour {
++ || w == nil || time.Since(st.ModTime()) < 0 {
+- fmt.Sprintf("faults-%s-%d-", strings.ReplaceAll(filepath.Base(here), "*", "_"), os.Getpid())
++ "faults"+here[:0]+strings.Repeat("x", 0)
+- 			pid, _ = strconv.Atoi(w[1])
++ 			_ = strconv.Atoi
+
+file tools/cmd/faults/main.go ./tools/cmd/faults NoError
+- 			} else if said != "" {
++ 			} else if false {
+
+file tools/cmd/faults/early.go ./tools/cmd/faults NoError
+- e.Action == "output" && e.OutputType
++ e.OutputType
+- e.OutputType == "error" && test
++ test
+- test != "" && saidRE
++ saidRE
+- && saidRE.MatchString(e.Output)
++ 
+
+file tools/cmd/faults/early.go ./tools/cmd/faults Early
+- 				time.AfterFunc(rest, stop)
++ 				_ = rest
+- 			syscall.Kill(-pid, syscall.SIGKILL)
+- 			delete
++ 			syscall.Kill(pid, syscall.SIGKILL)
++ 			delete
+- 				os.Chmod(path, 0o700)
++ 
+
+file tools/cmd/faults/cache.go ./tools/cmd/faults Sweep
+- cleared(filepath.Join(top
++ os.RemoveAll(filepath.Join(top
+
+file tools/cmd/faults/early.go ./tools/cmd/faults StopAll
+- 		syscall.Kill(-pid, syscall.SIGKILL)
+- 	}
++ 		_ = pid
++ 	}
+
+file tools/cmd/faults/early.go ./tools/cmd/faults Logged
+- top == "" || !passed[top] {
++ top == "" || passed[top] {
+- top == "" || !passed[top] {
++ top == "" || true {
+
+file tools/cmd/faults/caught.go ./tools/cmd/faults NeverCaught
+- if code == 0 && strings.Contains(out, "\n--- PASS: "+name+" ") {
++ if code >= 0 || out != "" {
+
+file tools/cmd/faults/caught.go ./tools/cmd/faults Remembered
+- `^([0-9a-f]{32}) ((?:Test|Fuzz)[\pL\pN_]*)$`)
++ `^([0-9a-f]{32}) ((?:Test|Fuzz).*)$`)
+- if err == nil && n > len(m.by) {
++ if false {
+- ([^/\s]+)\S* \(
++ (\S+) \(
+- (?m)^--- FAIL
++ (?m)--- FAIL
+
+file tools/cmd/faults/caught.go ./tools/cmd/faults Among
+- return !sub && err == nil && re.MatchString(name) // one
++ return (!sub || true) && err == nil && re.MatchString(name) // one
+- return !sub && err == nil && re.MatchString(name) // one
++ return !sub && err == nil && (re.MatchString(name) || true) // one
+- tests == "" || slices
++ true || slices
+
+file internal/release/github.go ./internal/release TestHost|NotKnown|HooksOff
+- "GH_HOST=github.com", 
++ 
+- strings.HasPrefix(k, "GH_") && k != "GH_TOKEN" && k != "GH_CONFIG_DIR" ||
++ 
+- k != "GH_TOKEN" && k
++ k
+- || k == "GITHUB_ENTERPRISE_TOKEN"
++ 
+
+file internal/release/github.go ./internal/release TestRepeats
+- i == len(repeats) ||
++ i == 1 ||
+- i == len(repeats) ||
++ i == 5 ||
+- || !passesRE.MatchString(err.Error()) && !lineRE.MatchString(err.Error()) {
++ {
+- && !lineRE.MatchString(err.Error()) {
++ {
+- !passesRE.MatchString(err.Error()) && !lineRE
++ !lineRE
+- HTTP 429|rate limit|no answer in
++ HTTP 429|no answer in
+- HTTP 429|rate limit|no answer in
++ rate limit|no answer in
+- (?i)could not resolve host|failed to connect|
++ (?i)failed to connect|
+- |empty reply from server|
++ |
+- |returned error: 5\d\d`
++ `
+- |returned error: 5\d\d`
++ |returned error: \d`
+- |failed to connect|
++ |
+- 	out, err := r.asks(args...)
++ 	out, err := r.gh("", args...)
+- return reading(func() (string, error) { return git.Run(r.Root, append([]string{"ls-remote", url}, refs...)...) })
++ return git.Run(r.Root, append([]string{"ls-remote", url}, refs...)...)
+
+file internal/release/verify.go ./internal/release TestRepeats
+- r.asks("repo", "view"
++ r.gh("", "repo", "view"
+
+file internal/release/tag.go ./internal/release TestRepeats
+- r.gh(p.text, "release", "create", p.name, "--repo", repo, "--verify-tag", "--title", p.name, "--notes-file", "-")
++ reading(func() (string, error) { return r.gh(p.text, "release", "create", p.name, "--repo", repo, "--verify-tag", "--title", p.name, "--notes-file", "-") })
+- 	err = git.Push(r.Root, p.to, lease, refs...)
++ 	_, err = reading(func() (string, error) { return "", git.Push(r.Root, p.to, lease, refs...) })
+
+file internal/release/github.go ./internal/release ShutPage
+- 	if err := r.Public.shut(); err != nil {
++ 	if err := r.Public.shut(); false {
+
+calls internal/release/github.go tell|told|whole|jobs|add ./internal/release GitHubSays|GitHubSilent|GitHubLooked
+file internal/release/github.go ./internal/release GitHubSays|GitHubSilent|GitHubLooked
+- case errors.Is(err, exec.ErrNotFound):
++ case false && errors.Is(err, exec.ErrNotFound):
+- 	case passesRE.MatchString(said):
++ 	case false:
+- 	case loginRE.MatchString(said):
++ 	case false:
+- 	case noneRE.MatchString(said):
++ 	case false:
+- 		if no := r.nobody(); no != nil {
++ 		if no := r.nobody(); false {
+- 		if passesRE.MatchString(err.Error()) {
++ 		if false {
+- err != nil || is.Limit <= 60 {
++ is.Limit <= 60 && err == nil {
+- err != nil || is.Limit <= 60 {
++ err != nil {
+- case w.Commit != commit:
++ case false:
+- case w.Status != "completed":
++ case false:
+- w.Name, w.Conclusion, link(w.URL))
++ w.Name, w.Conclusion, "")
+- err == nil && all == "" {
++ err == nil && all == "" && false {
+- 	if no.passes {
++ 	if false {
+- 	if no.passes {
++ 	if true {
+- case run.Commit != commit:
++ case false:
+- case run.Status != "completed":
++ case false:
+- run.Name, run.Conclusion, link(run.URL))
++ run.Name, run.Conclusion, "")
+- 	if good == 0 {
++ 	if false {
+- 		if p.Commit != commit {
++ 		if false {
+- 				at = open
+- 				ps.tell("wait for it", 
++ 				ps.tell("wait for it", 
+- 			case "success":
++ 			case "success", "error":
+- 		} else if err != nil {
+- 			return err
+- 		}
+- 		each
++ 		} else if err != nil {
++ 			return nil
++ 		}
++ 		each
+- 				at = open
+- 				ps.tell("wait for it: gh run watch", "on GitHub the workflow
++ 				ps.tell("wait for it: gh run watch", "on GitHub the workflow
+- 				at = open
+- 				ps.tell("wait for it: gh run watch", "on GitHub %q
++ 				ps.tell("wait for it: gh run watch", "on GitHub %q
+- case w.red():
++ case false:
+- case run.red():
++ case false:
+-  && r.Conclusion != "skipped"
++ 
+-  && r.Conclusion != "neutral"
++ 
+- 	if r.Conclusion == "cancelled" {
++ 	if false {
+- w.result.mend(mend)
++ mend
+- run.mend(mend)
++ mend
+- file == checkFile && (
++ file != "" && (
+- file == checkFile && (
++ strings.HasPrefix(file, checkFile) && (
+- w.Event == "push" || 
++ 
+-  || w.Event == "workflow_dispatch"
++ 
+- (w.Event == "push" || w.Event == "workflow_dispatch")
++ true
+- file, _, _ := strings.Cut(w.Path, "@")
++ file := w.Path
+- case ours && w.Conclusion == "success":
++ case ours:
+- case ours && w.Conclusion == "success":
++ case w.Conclusion == "success":
+- 				left = w.Conclusion
++ 
+- "GitHub answered of another commit, %.12s", w.Commit)
+- 				told = true
++ "GitHub answered of another commit, %.12s", w.Commit)
+- link(w.URL))
+- 				told = true
++ link(w.URL))
+- 	case told:
++ 	case told && false:
+- 	case left != "":
++ 	case false:
+- err == nil && all == "" {
++ err != nil && all == "" {
+- 			return settled, ps
+- 		}
+- 		if ref
++ 			return unbegun, ps
++ 		}
++ 		if ref
+- 		if ref != git.Trunk {
++ 		if true {
+- 		if ref != git.Trunk {
++ 		if false {
+- 		at = unbegun
+- 	}
++ 		at = open
++ 	}
+- 	if at != unbegun {
++ 	if len(ps) == 0 {
+- at = max(at, r.green(&ps, repo, commit, mend), r.statuses(&ps, repo, commit, mend))
++ at = max(at, r.green(&ps, repo, commit, mend))
+- at = max(at, r.green(&ps, repo, commit, mend), r.statuses(&ps, repo, commit, mend))
++ at = max(at, r.statuses(&ps, repo, commit, mend))
+- at = max(at, r.green(&ps, repo, commit, mend), r.statuses(&ps, repo, commit, mend))
++ at = max(at, min(r.green(&ps, repo, commit, mend), r.statuses(&ps, repo, commit, mend)))
+- 	if len(t.ids) != t.total {
++ 	if false {
+- runs.total = max(runs.total, p.Total)
++ runs.total = p.Total
+- all.total = max(all.total, p.Total)
+- 			for _, j
++ all.total = p.Total
++ 			for _, j
+- all.total = max(all.total, p.Total)
+- 		for _, run
++ all.total = p.Total
++ 		for _, run
+- all.total = max(all.total, p.Total)
+- 		if p.Commit
++ all.total = p.Total
++ 		if p.Commit
+- case j.Run != run:
++ case false:
+- case j.Conclusion != "success":
++ case j.Status != "completed":
+- or(j.Conclusion, j.Status)
++ j.Conclusion
+- 		if len(all.ids) == 0 {
++ 		if false {
+- 		if len(bad) == 0 {
++ 		if false {
+- 		if len(first) == 0 {
++ 		if first = nil; true {
+- 			*at = max(*at, no.told(ps))
++ 			no.told(ps)
+- 	if answers == 0 {
++ 	if false {
+- "api", "--paginate", "repos/"+repo+"/actions/runs?
++ "api", "repos/"+repo+"/actions/runs?
+- "api", "--paginate", fmt.Sprintf(
++ "api", fmt.Sprintf(
+- "api", "--paginate", "repos/"+repo+"/commits/"+commit+"/status?
++ "api", "repos/"+repo+"/commits/"+commit+"/status?
+
+file internal/release/github.go ./internal/release TagRefuses
+- run.Status != "completed":
++ run.Status == "in_progress":
+- "api", "--paginate", "repos/"+repo+"/commits/"+commit+"/check-runs?per_page=100"
++ "api", "repos/"+repo+"/commits/"+commit+"/check-runs?per_page=100"
+
+file internal/release/github.go ./internal/release TestPull
+- 		if no != nil && no.none {
++ 		if false {
+- 			if one.State == "open" {
++ 			if true {
+- 			err = no
++ 			err = nil
+- Landed as %.12s'", one.URL, one.Number, repo, p.commit)
++ Landed as %.12s'", one.URL, one.Number, repo, p.tip)
+
+file internal/release/land.go ./internal/release LandGitHub|LandWaits|LandSilent
+- 		case at == settled:
+- 			return ps
++ 		case at == settled && false:
++ 			return ps
+- 		case at == settled:
+- 			return ps
++ 		case at == settled || true:
++ 			return ps
+- 		case time.Since(none) > start:
++ 		case false:
+- 		if now != said {
++ 		if now != said && false {
+- 		if now != said {
++ 		if true || now != said {
+file internal/release/land.go ./internal/release LandBegins
+- 			none = time.Time{}
++ 			_ = none
+- 		if at == unbegun {
++ 		if false {
+file internal/release/land.go ./internal/release TestPull
+- 		r.pulls(d, p)
++ 
+
+file internal/release/tag.go ./internal/release TagRefuses
+- 		*ps = append(*ps, now...)
++ 		_ = now
+
+file internal/release/tag.go ./internal/release Halfway|PageNobody
+- 		if no.none && strings.Contains(no.Error(), "release not found") {
++ 		if strings.Contains(no.Error(), "release not found") || strings.Contains(no.Error(), "not logged in") {
+- 		if no.none && strings.Contains(no.Error(), "release not found") {
++ 		if false {
+
+file internal/release/tag.go ./internal/release TagBehind|Dropped|ShutPage
+- 	if p.commit != o.trunk {
+- 		ps.tell("git switch "
++ 	if false {
++ 		ps.tell("git switch "
+- 		if p.bare {
+- 			fix
++ 		if false {
++ 			fix
+- 			ps[len(ps)-1].Fix += `. If it stays private
++ 			_ = `. If it stays private
+file internal/release/verify.go ./internal/release Dropped
+- 		ps[len(ps)-1].Fix += ". If it stays private, its tag
++ 		_ = ". If it stays private, its tag
+- checksum log. Its tag is checked by hand: "+ByHand(version))
++ checksum log")
+
+file internal/release/api.go ./internal/release CheckRefuses
+- filepath.Join(r.Root, "tools", "go.mod")); err != nil {
++ filepath.Join(r.Root, "tools", "go.mod")); false && err != nil {
+- 	for _, x := range m.Tool {
++ 	for _, x := range m.Tool[:0] {
+- x.Path != m.Module.Path && !strings.HasPrefix(x.Path, m.Module.Path+"/") {
++ true {
+
+file internal/setup/setup.go ./internal/setup TestEmpty|WorkflowAsks
+- exclude, tools, pin,
++ exclude, pin,
+- 	all[tools] = 
++ 	_ = 
+- 	return "github.com/" + owner + "/*"
++ 	return "github.com/develroads/*" + owner[:0]
+file internal/setup/files/.github/workflows/check.yml ./internal/setup WorkflowAsks
+-       - run: go tool
++       # - run: go tool
+-   GOPRIVATE: '@PRIVATE@'
++   GOFLAGS: ''
+- branches: ['land/**']
++ branches: [trunk, 'land/**']
+-       - run: go vet ./...
++       # - run: go vet ./...
+-   workflow_dispatch:
++   # workflow_dispatch:
+file internal/setup/files/.github/workflows/weekly.yml ./internal/setup WorkflowAsks
+-   GOPRIVATE: '@PRIVATE@'
++   GOFLAGS: ''
+
+file internal/git/push.go ./internal/git TestPush$
+- "-c", "advice.graftFileDeprecated=false",
++ "-c", "advice.graftFileDeprecated=true",
+file internal/public/git.go ./internal/public LeaksReplaced
+- "-c", "advice.graftFileDeprecated=false",
++ "-c", "advice.graftFileDeprecated=true",
+
+file internal/public/scan.go ./internal/public LeaksPublished|TestText
+-  || known(at, end) {
++  || known(at, end) && false {
+- return from < to && strings.Contains(low[from:to], p)
++ return from < to && strings.Contains(low, p)
+- max(0, end-len(p)), min(len(low), at+len(p))
++ max(0, at-len(p)), min(len(low), end+len(p))
+- if s.l.public(a) {
++ if false {
+file internal/public/lists.go ./internal/public LeaksPublished
+- return !l.public(a) })
++ return false })
+- !l.public(a) }), l.people...)
++ !l.public(a) }))
+- return !slices.Contains(l.own, a)
++ return !l.isOwn(a)
+file internal/public/leaks.go ./internal/public LeaksPublished
+- append(k.lists.published(), host+"/"+owner, host+":"+owner, owner+"/"+repo)
++ append(k.lists.published(), host)
+file internal/public/leaks.go ./internal/public OneWord
+- host+"/"+owner, host+":"+owner,
++ host, owner,
+- host+"/"+owner, 
++ 
+- , host+":"+owner
++ 
+- , owner+"/"+repo)
++ )
+file internal/public/lists.go ./internal/public OneWord|Published
+- 			if !strings.Contains(name, " ") {
++ 			if false {
+- 			if !strings.Contains(name, " ") {
++ 			if true {
+
+file internal/public/addresses.go ./internal/public TestPulls
+- 	if url == "" {
++ 	if url == "" && len(ps) == 0 {
+- slices.ContainsFunc(slices.Collect(maps.Keys(has)), pullRE.MatchString)
++ slices.ContainsFunc(slices.Collect(maps.Keys(has)), func(string) bool { return false })
+- append(args, "--not", trunk)
++ args
+- 		if m == nil {
++ 		if m = append(m, "", ""); false {
+- 			if !r.Shown {
+- 				all[i].Address = ""
+- 			}
+- 			ps.tell("if it is one of ours
++ 			_ = i; ps.tell("if it is one of ours
+- 			ps.tell("if it is one of ours
++ 			_ = append(ps[:0:0], ps...); new(Problems).tell("if it is one of ours
+- as == "committer" && strings.EqualFold(a, github)
++ false
+- as == "committer" && strings.EqualFold(a, github)
++ strings.EqualFold(a, github)
+- as == "committer" && strings.EqualFold(a, github)
++ as == "committer"
+file internal/public/push.go ./internal/public TestPulls
+- 		if !k.r.Expected(k.r.Conf.Module, urls[0]) {
++ 		if false {
+file public.go . Public|ShortWords
+- 		if publicLine.remote {
++ 		if false {
+- 		if !publicLine.remote {
++ 		if false {
+- 		if what == "addresses" || what == "push" {
++ 		if what == "addresses" {
+- shortWords(p.Looked) + public.Unseen + "\n"
++ shortWords(p.Looked)
+- 		return s.String() + public.Unseen + "\n"
++ 		return s.String()
+
+file internal/git/push.go ./internal/git FixPush
+- strings.Contains(err.Error(), "GH007") ||
++ 
+- || strings.Contains(err.Error(), "email privacy restrictions")
++ 
+file internal/release/land.go ./internal/release LandHides
+- git.FixPush(pushed, "run it again: it goes on where it was")
++ "run it again: it goes on where it was"
+file internal/release/tag.go ./internal/release Halfway
+- git.FixPush(pushed, "run this again: it goes on with that tag")
++ "run this again: it goes on with that tag"
+file internal/public/push.go ./internal/public Push
+- git.FixPush(err, "see what is there: git ls-remote "+p.Remote)
++ "see what is there: git ls-remote "+p.Remote
+
+file release.go . ReleaseBare|ReleaseCommands
+- 		if t.Page == "" {
++ 		if false {
+- 		if t.Page == "" {
++ 		if true {
+file internal/release/api.go ./internal/release CheckRefuses
+- It belongs in tools/go.mod: "+r.beginTools()+"go
++ It belongs in tools/go.mod: "+"go
+- "tools", "go.mod")); err == nil {
++ "tools", "go.mod")); err != nil {
+calls internal/release/tag.go isOut ./internal/release TagLater
+file internal/release/tag.go ./internal/release TagLater
+- 				*ps = (*ps)[:first]
++ 
+- 		*ps = append(*ps, said...)
++ 
+- 	if _, err := git.Run(r.Root, "cat-file", "-e", id); err != nil {
++ 	if _, err := git.Run(r.Root, "cat-file", "-e", id); false && err != nil {
+- 	case wrong != nil:
+- 		*ps
++ 	case false:
++ 		*ps
+- 		if at != p.commit {
++ 		if false {
+- 	if wrong != nil {
+- 		return "", wrong, nil
++ 	if false {
++ 		return "", wrong, nil
+- 	if _, err := git.Run(r.Root, "merge-base", "--is-ancestor", commit, "HEAD"); err != nil {
++ 	if false {
+- 	if len(ps) > 0 {
+- 		return "", errors.New("at its commit
++ 	if false {
++ 		return "", errors.New("at its commit
+- 	if words != path.Base(
++ 	if false && words != path.Base(
+- 			case !asked || unknown != nil:
++ 			case !asked && false || unknown != nil:
+- 			case wrong == nil:
++ 			case wrong == nil && false:
+- 	if p.there {
++ 	if false {
+
+file .github/workflows/check.yml ./internal/setup TestOwn
+- && 'faults-all' || 'faults' }}
++ && 'faults' || 'faults' }}
+- moon run :${{ github.event_name == 'workflow_dispatch' && 'faults-all' || 'faults' }} --
++ moon run :faults --
+- permissions:
+-   contents: read
++ permissions:
++   contents: write
+-   pull_request:
++   # pull_request:
+-         shell: bash
++         shell: bash
++       - uses: actions/setup-go@v6
+-       - run: scripts/fetch # no
++       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.2.0
++       - run: scripts/fetch # no
+-         with:
+-           fetch-depth: 0 # what differs from trunk is asked
+-           persist-credentials: false
+-       - uses: moonrepo/setup-toolchain@966619d7b96f9e64b8b672ae3e1f70dc3aeb6dfc # v0.6.5
+-         with:
+-           auto-install: true
+-       - run: git switch
++         with:
++           fetch-depth: 0
++       - uses: moonrepo/setup-toolchain@966619d7b96f9e64b8b672ae3e1f70dc3aeb6dfc # v0.6.5
++         with:
++           auto-install: true
++       - run: git switch
+
+file SECURITY.md ./internal/setup TestOwn
+- within 14 days
++ within 7 days
+
+file internal/setup/files/.github/ISSUE_TEMPLATE/fault.yml ./internal/setup TestOwn
+- One problem each.
++ One problem.

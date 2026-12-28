@@ -1,0 +1,3 @@
+#!/bin/sh
+# A commit's message, held to our grammar (docs/design.md) by this checkout's own roads.
+set -- commit "$1" && . .githooks/roads

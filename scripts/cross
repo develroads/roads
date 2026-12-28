@@ -1,0 +1,10 @@
+#!/bin/sh
+# cross: roads built, and vetted with its tests, for every system a contributor may have.
+set -eu
+export LC_ALL=C
+cd "$(dirname "$0")/.."
+for t in linux/amd64 linux/arm64 windows/amd64 windows/arm64 darwin/arm64 darwin/amd64; do
+  echo "== $t"
+  CGO_ENABLED=0 GOOS=${t%/*} GOARCH=${t#*/} go build -o /dev/null .
+  CGO_ENABLED=0 GOOS=${t%/*} GOARCH=${t#*/} go vet ./...
+done

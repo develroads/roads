@@ -1,0 +1,24 @@
+#!/bin/sh
+# fuzz: every Fuzz* target, one after another, each for $ROADS_FUZZTIME (30s) at -parallel $ROADS_FUZZPARALLEL (4): the default takes every core.
+#   scripts/fuzz               every target
+#   scripts/fuzz FuzzCommit    those whose name matches (a grep -E pattern)
+set -eu
+export LC_ALL=C
+cd "$(dirname "$0")/.."
+time=${ROADS_FUZZTIME:-30s}
+parallel=${ROADS_FUZZPARALLEL:-4}
+pattern=${1:-.}
+caff=
+if command -v caffeinate >/dev/null 2>&1; then caff="caffeinate -i -s"; fi
+n=0
+for pkg in $(go list ./...); do
+  # listed first: a package whose tests do not build fails here, never passes with no target
+  list=$(go test -list '^Fuzz' "$pkg")
+  for target in $(printf '%s\n' "$list" | grep '^Fuzz' | grep -E "$pattern" || true); do
+    echo "== $pkg $target ($time, -parallel $parallel)"
+    $caff go test -run '^$' -fuzz "^$target\$" -fuzztime "$time" -fuzzminimizetime 1000x -parallel "$parallel" "$pkg"
+    n=$((n + 1))
+  done
+done
+[ "$n" -gt 0 ] || { echo "fuzz: no target matches $pattern" >&2; exit 1; }
+echo "fuzz: $n targets, $time each"

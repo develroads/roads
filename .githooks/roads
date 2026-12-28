@@ -1,0 +1,58 @@
+#!/bin/sh
+# roads as this checkout's sources have it, built only when it has to be: what a hook runs.
+#   .githooks/roads commit <file>      as roads itself, exit codes and all, for the repository where you stand; from outside of any, for this one
+#   .githooks/roads --sources          the files it is built from, as far as this script knows (hooks_test.go holds it to go list)
+# The hooks read it into their own shell (.), which saves starting another.
+# What the program was built from is kept beside it: each source's content, by its hash, the toolchain, and which file the program is.
+# The sources' times are not asked: a file moved in or put back keeps an old one.
+set -eu
+at=.
+if [ "${0##*/}" = roads ]; then
+  at=$(git rev-parse --show-toplevel 2>/dev/null) || at=$(LC_ALL=C git rev-parse --show-toplevel 2>&1) || case $at in
+  *"not a git repository (or any"*) at= ;; # outside of any
+  *)
+    printf '%s\n' "✗ which repository this is for cannot be told, and nothing was done:" "  $at" "  Stand in a checkout: a bare repository and a .git directory are none." >&2
+    exit 1 ;;
+  esac
+fi
+cd "${0%/*}/.."
+at=${at:-.}
+
+files=
+w=internal/setup/files # built in as they are
+for f in go.mod go.sum .prototools *.go internal/*/*.go $w/* $w/.[cg]*/* $w/.p* $w/.github/*/* $w/docs/*/*; do
+  case $f in *_test.go) continue ;; esac
+  [ ! -f "$f" ] || files="$files $f"
+done
+if [ "${1:-}" = --sources ]; then
+  printf '%s\n' $files
+  exit 0
+fi
+
+go=$(command -v go) || {
+  echo "✗ no go on PATH, so the hook cannot build roads. Go is pinned through proto: add ~/.proto/shims to PATH." >&2
+  exit 1
+}
+dir=.bin/hook
+from() {
+  echo "$files ${GOFLAGS-} ${GOTOOLCHAIN-} ${GOEXPERIMENT-}"
+  ls -lLin "$go" $dir/roads 2>/dev/null || true
+  git hash-object --no-filters -- $files
+}
+now=$(from)
+was= # read by the shell itself, at one go: a process more is some 2 ms of every commit, and a loop of read, a byte at a time, some 3
+[ ! -r $dir/was ] || . $dir/was
+if [ ! -x $dir/roads ] || [ "$now" != "$was" ]; then
+  mkdir -p $dir
+  before=$(git hash-object --no-filters -- $files)
+  GOWORK=off GOOS= GOARCH= go build -trimpath -buildvcs=false -o "$dir/new.$$" .
+  mv "$dir/new.$$" $dir/roads
+  # a source that changed while it was built is not vouched for: the next hook builds again
+  if [ "$before" = "$(git hash-object --no-filters -- $files)" ]; then
+    printf "was='%s'\n" "$(from | sed "s/'/'\\\\''/g")" >"$dir/was.$$"
+    mv "$dir/was.$$" $dir/was # whole or not at all: the shell stops at half of one
+  fi
+fi
+roads=$PWD/$dir/roads
+cd "$at"
+exec "$roads" "$@"

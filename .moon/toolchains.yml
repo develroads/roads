@@ -1,0 +1,4 @@
+$schema: 'https://moonrepo.dev/schemas/toolchains.json'
+
+# The version is .prototools' (go = "1.27.5").
+go: {}

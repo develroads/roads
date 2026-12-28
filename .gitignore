@@ -1,0 +1,12 @@
+*.test
+*.prof
+*.out
+*.pgo
+.DS_Store
+
+# Built tools, moon state, local settings
+.bin/
+.moon/cache/
+.moon/docker/
+.claude/settings.local.json
+.claude/worktrees/

@@ -1,0 +1,3 @@
+#!/bin/sh
+# A branch's name, held to our grammar (docs/design.md) by this checkout's own roads. gofmt and the rest: moon run :check.
+set -- branch && . .githooks/roads

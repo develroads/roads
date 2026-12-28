@@ -1,0 +1,5 @@
+# Every text file in LF on every checkout (Windows' runners check out with core.autocrlf=true): golden files are
+# compared byte for byte.
+* text=auto eol=lf
+*.png binary
+*.export binary

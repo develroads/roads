@@ -1,0 +1,14 @@
+#!/bin/sh
+# bench-hooks: BenchmarkHook in ten rounds of 10 runs each. BENCH_LOCK names a program that runs `<label> <command>` with nothing else timed beside it on
+# this machine; without one nothing is locked.
+set -eu
+cd "$(dirname "$0")/.."
+uptime
+for round in 1 2 3 4 5 6 7 8 9 10; do
+  if [ -n "${BENCH_LOCK-}" ]; then
+    "$BENCH_LOCK" roads-hooks go test -run '^$' -bench Hook -benchtime 10x .
+  else
+    go test -run '^$' -bench Hook -benchtime 10x .
+  fi
+done | grep -E 'ns/op|FAIL|cpu:'
+uptime

@@ -1,0 +1,44 @@
+#!/bin/sh
+# Refuses any move of trunk made from a Claude Code session: a commit, a
+# merge, a fast-forward, a reset, a branch forced onto it, a deletion. A
+# maintainer moves trunk; a session says what is ready. git runs this on every
+# change of a ref, with the changes on stdin, before it makes them
+# ("prepared"). A line that leaves trunk where it is (a reset to itself, a
+# stash, packing refs) is no move, and passes.
+#
+# The session that lands a step it has verified sets ROADS_MERGE_APPROVED=1
+# on that command alone (and on the pull that brings origin's trunk).
+#
+# One loss it cannot prevent: "git branch -M side trunk" is refused and trunk
+# stays, but by then git has deleted side. Its commits are still there, and
+# "git reflog" has them where side was checked out: "git branch side <hash>".
+#
+# It is no call of roads, as the other two are: git runs it several times a
+# command, no --no-verify passes it by, and a checkout that does not compile
+# would hold up every one of git's commands.
+set -eu
+
+[ "${1:-}" = prepared ] || exit 0
+[ -n "${CLAUDECODE:-}" ] || exit 0
+[ "${ROADS_MERGE_APPROVED:-}" = 1 ] && exit 0
+
+zero=0000000000000000000000000000000000000000
+# In the prepared state trunk still holds its old value.
+cur=$(git rev-parse -q --verify refs/heads/trunk || echo $zero)
+# Packing writes trunk into packed-refs and then deletes its loose copy,
+# naming the value it had: that deletion leaves trunk where it was. A real
+# deletion of a packed trunk names no old value, so it is still refused.
+packed=$(sed -n 's|^\([0-9a-f]*\) refs/heads/trunk$|\1|p' "$(git rev-parse --git-common-dir)/packed-refs" 2>/dev/null || true)
+refused=
+while read -r old new ref; do
+  [ "$ref" = refs/heads/trunk ] || continue
+  [ "$new" = "$cur" ] && continue
+  [ "$new" = $zero ] && [ "$old" = "$cur" ] && [ "$packed" = "$cur" ] && continue
+  refused=yes
+done
+[ -z "$refused" ] && exit 0
+
+printf '%s\n' "✗ A session never moves trunk: no commit, merge, fast-forward or reset there." \
+  "  Commit the step on its branch and say it is ready. The orchestrating session lands it," \
+  "  with ROADS_MERGE_APPROVED=1 on that command alone." >&2
+exit 1

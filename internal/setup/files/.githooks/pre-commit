@@ -1,0 +1,3 @@
+#!/bin/sh
+# A branch's name, held to our grammar by the roads that tools/roads pins.
+set -- branch && . .githooks/roads

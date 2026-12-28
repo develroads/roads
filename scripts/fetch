@@ -1,0 +1,9 @@
+#!/bin/sh
+# fetch: what the tests need of others, before they run: the modules of tools/, and gitleaks. No test asks the network itself (internal/alone).
+set -eu
+cd "$(dirname "$0")/.."
+go -C tools mod download
+at=$(sed -n 's/.*leaksModule *= *"\(.*\)"$/\1/p' internal/public/secrets.go)
+v=$(sed -n 's/.*leaksVersion *= *"\(.*\)"$/\1/p' internal/public/secrets.go)
+[ -n "$at" ] && [ -n "$v" ] || { echo "fetch: internal/public/secrets.go names no gitleaks" >&2; exit 1; }
+[ -f "$(go env GOMODCACHE)/cache/download/$at/@v/$v.zip" ] || (cd / && go run "$at@$v" version >/dev/null)

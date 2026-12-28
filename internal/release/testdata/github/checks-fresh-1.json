@@ -1,0 +1,1 @@
+{"total_count": 1, "check_runs": [{"id": 1000002, "name": "gates", "head_sha": "THE COMMIT", "status": "queued", "conclusion": null, "started_at": "2026-12-26T09:32:55Z", "completed_at": null, "html_url": "https://github.com/example/lib/actions/runs/1000001/job/1000002", "details_url": "https://github.com/example/lib/actions/runs/1000001/job/1000002"}]}

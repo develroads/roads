@@ -1,0 +1,12 @@
+{
+  "module": "github.com/develroads/roads",
+  "scopes": ["repo", "commit", "change", "docs", "config", "release", "public", "land", "tools", "ci"],
+  "library": ["."],
+  "gates": [
+    {"name": "check-full", "command": ["moon", "run", ":check-full"]},
+    {"name": "faults-all", "command": ["moon", "run", ":faults-all"]},
+    {"name": "fuzz", "campaign": "10m"}
+  ],
+  "land": ["check-full"],
+  "program": {"package": ".", "args": ["--help"], "prints": "Usage: roads <command> [flags]"}
+}

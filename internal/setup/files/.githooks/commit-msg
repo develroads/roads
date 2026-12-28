@@ -1,0 +1,3 @@
+#!/bin/sh
+# A commit's message, held to our grammar by the roads that tools/roads pins.
+set -- commit "$1" && . .githooks/roads

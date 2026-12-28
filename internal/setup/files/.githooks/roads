@@ -1,0 +1,67 @@
+#!/bin/sh
+# roads, at the version that tools/roads pins: what a hook runs, and a quick way to run it by hand.
+#   .githooks/roads land <branch>      as roads itself, exit codes and all, for the repository where you stand; from outside of any, for this one
+# It is built once for each pin, into git's own directory, for every worktree of this clone.
+# The hooks read it into their own shell (.), which saves starting another.
+#
+# Who cannot have roads is told so, and is not held up: a hook then checks nothing and passes, since we look at the commits ourselves. That is so
+# where there is no Go at all, no network, or no right to read roads, and nowhere else: whatever else is wrong stops the commit, in Go's own words.
+# Called by its own name this ends with 69 for the first (sysexits: a service is not to be had), and with 1 for the second.
+set -eu
+at=.
+if [ "${0##*/}" = roads ]; then
+  at=$(git rev-parse --show-toplevel 2>/dev/null) || at=$(LC_ALL=C git rev-parse --show-toplevel 2>&1) || case $at in
+  *"not a git repository (or any"*) at= ;; # outside of any
+  *)
+    printf '%s\n' "✗ which repository this is for cannot be told, and nothing was done:" "  $at" "  Stand in a checkout: a bare repository and a .git directory are none." >&2
+    exit 1 ;;
+  esac
+fi
+cd "${0%/*}/.."
+at=${at:-.}
+bin=$(git rev-parse --path-format=absolute --git-common-dir)/roads/bin/$(cat tools/roads/go.mod tools/roads/go.sum | git hash-object --stdin)
+without() {
+  case ${0##*/} in
+  roads)
+    printf '%s\n' "✗ roads is not to be had here: $1" >&2
+    exit 69 ;;
+  pre-commit) # once a commit
+    printf '%s\n' "roads is not to be had here, so no hook checks this commit. You need not mend that: we look at names and messages ourselves." "  ($1)" >&2 ;;
+  esac
+  exit 0
+}
+if [ ! -x "$bin" ]; then
+  # a shim of proto's or asdf's is there also where no Go is: one that runs neither here nor outside is none
+  { go version || (cd / && go version); } >/dev/null 2>&1 || without "no go on PATH to build it with"
+  # a hook asks once a day, not at each commit
+  [ "${0##*/}" = roads ] || [ -z "$(find "$bin.none" -mtime -1 2>/dev/null)" ] || without "asked for today already; .githooks/roads --help asks again"
+  # GOPROXY, GOPRIVATE and their like hold as this machine has them. The checksum log is not asked: go.sum has the sums.
+  echo "roads: building the one that tools/roads pins, once; what Go does not have yet it gets as GOPROXY says" >&2
+  mkdir -p "${bin%/*}"
+  # by another name first: a build that was stopped leaves nothing that a hook would run, and no word that it is not to be had
+  if ! LC_ALL=C GOWORK=off GOFLAGS= GOOS= GOARCH= go -C tools/roads build -trimpath -o "$bin.$$" github.com/develroads/roads 2>"$bin.$$.said"; then
+    said=$(grep -v '^go: downloading \|^# ' "$bin.$$.said") || said="go build failed, and does not say why"
+    rm -f "$bin.$$" "$bin.$$.said"
+    # what is wrong in itself comes first: Go, or the git that it runs, may name the network beside it. A 404 or 410 by itself is wrong too: a
+    # version that is out stays with Go's proxy
+    if printf '%s\n' "$said" | grep -q 'requires go >= \|invalid go version\|golang.org/toolchain@\|toolchain not available'; then
+      printf '%s\n' "✗ roads needs Go $(sed -n 's/^go //p' tools/roads/go.mod) or newer, and $(GOTOOLCHAIN=local go env GOVERSION) is what is here: https://go.dev/dl" >&2
+      exit 1
+    fi
+    if ! printf '%s\n' "$said" | grep -qi 'security error\|checksum mismatch\|\.go:[0-9]\|unknown revision\|no space left\|disk quota\|read-only file system\|input/output error\|too many open files\|cannot allocate memory' &&
+      printf '%s\n' "$said" | grep -qi 'dial tcp\|no such host\|could not resolve host\|network is unreachable\|no route to host\|connection refused\|connection reset\|connection timed out\|i/o timeout\|handshake timeout\|client.timeout\|deadline exceeded\|operation timed out\|failed to connect\|couldn.t connect\|disabled by GOPROXY=off\|transport .* not allowed\|could not read username\|terminal prompts disabled\|permission denied (publickey\|authentication failed\|repository not found\|could not read from remote repository\| 401 unauthorized\| 403 forbidden'; then
+      printf '%s\n' "$said" >"$bin.none"
+      two=
+      ! printf '%s\n' "$said" | grep -qi 'could not read username\|repository not found' ||
+        two="
+  GitHub says the same of two: it is private and not yours to read, or tools/roads/go.mod names one that is not there."
+      without "$(printf '%s\n' "$said" | sed -n 1p)$two"
+    fi
+    printf '%s\n' "✗ roads cannot be built here, so nothing was checked. What Go says:" "$said" >&2
+    exit 1
+  fi
+  mv "$bin.$$" "$bin"
+  rm -f "$bin.none" "$bin.$$.said"
+fi
+cd "$at"
+exec "$bin" "$@"

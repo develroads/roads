@@ -1,0 +1,26 @@
+# Once a week: is a known fault called? Between two changes nobody would ask.
+# roads writes this file (roads sync), the actions pinned by commit. It runs nothing before it is on GitHub.
+name: weekly
+
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Modules of this repository's owner may be private: Go asks GitHub for them itself, and tells no proxy and no checksum log their names.
+env:
+  GOPRIVATE: '@PRIVATE@'
+
+jobs:
+  known-faults:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+@SETUP@
+      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...

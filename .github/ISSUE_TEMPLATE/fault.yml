@@ -1,0 +1,19 @@
+name: A fault
+description: It does something it should not, or does not do what it says
+labels: [needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: One problem each. Not for a vulnerability; SECURITY.md says how to report one privately.
+  - type: input
+    id: version
+    attributes: { label: The version, description: 'As in your go.mod, and your system and Go', placeholder: 'v0.1.0, Linux, Go 1.27' }
+    validations: { required: true }
+  - type: textarea
+    id: program
+    attributes: { label: The smallest program that shows it, render: go }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: 'What happened, and what you expected' }
+    validations: { required: true }

@@ -1,0 +1,12 @@
+# What roads wrote, and the hash of its text. A file that has another one was changed here, and roads sync leaves it alone.
+# Written by roads: not to be edited, but for a merge, where both sides' lines stay and roads init mends them.
+f912029d9118e1134520396c70935ecdcb61c1f23fc894f9d3e1e4ce367b9730  .githooks/reference-transaction
+db36a029fbb33b2fb033c757a72958fed6dd04a905a1668ce92c5a3cfe7a7dc4  .github/ISSUE_TEMPLATE/config.yml
+31a4d278b686261330e3fbaeacbb22c2b53a12fe9a9709a2f95d9db27a1072d9  .github/ISSUE_TEMPLATE/fault.yml
+84ba1f2910f1d9bc01e2180521c14571ccfd8fcac33c0b077ad7eadf277a1f18  .github/ISSUE_TEMPLATE/proposal.yml
+9d4138e5d14e19c32e76d31b77911c3b973a06301f13de77129f75d179e4638a  .github/pull_request_template.md
+4109760f871ce179b0824779b7ab1966035f0cf9acbf62cd48369da754549376  .github/workflows/check.yml
+0fc69bd381851ee9fcfe3d2a01884f3693898a44ff8e64c3a7ce79e28af206fb  .github/workflows/weekly.yml
+e5ecbc8085bbaa264f6e371f640fb6ea95d37fcb69eaba242f82c19da5582cd0  CONTRIBUTING.md
+1601caed40268a8c37ffc80c1af976d319b67ff419c70ebc32114657c917d6eb  SECURITY.md
+2aabe0cb0fcf09a80d54fc963f1ba8a6bde95b6944b35ea06898fc3080d4c348  docs/numbers/README.md

@@ -1,0 +1,59 @@
+#!/bin/sh
+# Installs develroads/roads's git hooks (commit-msg, pre-commit, reference-transaction)
+# into .git/hooks, beside any other hook there, which is left as it is.
+# core.hooksPath is never set.
+#
+# What is installed is a stub that runs the checkout's own .githooks/<name>,
+# so a hook is as new as the branch it runs on, in every worktree. Where the
+# checkout has none (a branch older than the hooks), or git runs with no work
+# tree (a push into this repository), trunk stays guarded by the main
+# checkout's reference-transaction. The other two need the sources beside
+# them, so there they say so in one line and pass.
+set -eu
+
+fail() {
+  printf '✗ %s\n' "$1" >&2
+  shift
+  [ $# -eq 0 ] || printf '%s\n' "$@" >&2
+  exit 1
+}
+
+if path=$(git config --get core.hooksPath); then
+  fail "core.hooksPath is set to '$path', so git reads no hook from .git/hooks." \
+    "  Unset it (git config --unset core.hooksPath)."
+fi
+
+dir=$(git rev-parse --git-common-dir)/hooks
+mkdir -p "$dir"
+
+stub() {
+  cat <<'EOF'
+#!/bin/sh
+# roads-hook
+# Runs this checkout's own hook of the same name in .githooks. Written by
+# .githooks/install (moon run :hooks); change the hook there, not here.
+name=${0##*/}
+top=$(git rev-parse --show-toplevel 2>/dev/null || true)
+if [ -n "$top" ] && [ -x "$top/.githooks/$name" ]; then
+  exec "$top/.githooks/$name" "$@"
+fi
+if [ "$name" != reference-transaction ]; then
+  echo "roads: this checkout is older than the hooks: $name checked nothing" >&2
+  exit 0
+fi
+common=$(cd "$(git rev-parse --git-common-dir)" && pwd)
+hook=${common%/.git}/.githooks/$name
+[ ! -x "$hook" ] || exec "$hook" "$@"
+EOF
+}
+
+for name in commit-msg pre-commit reference-transaction; do
+  hook=$dir/$name
+  if [ -e "$hook" ] && ! grep -q '^# roads-hook$' "$hook"; then
+    fail "$hook exists and is not develroads/roads's. It is left as it is." \
+      "  Move it away, or add to it by hand what .githooks/$name does."
+  fi
+  stub >"$hook"
+  chmod +x "$hook"
+  echo "installed $hook"
+done

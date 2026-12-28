@@ -1,0 +1,96 @@
+# What a landing asks of a commit, by GitHub: check-full of moon.yml, in jobs side by side, and the tests on the other systems.
+# This file is roads' own: roads sync leaves it alone, and TestOwn (internal/setup) holds its beginning and its pins to those that roads writes elsewhere.
+# A ruleset asks for the jobs by their names.
+name: check
+
+on:
+  push:
+    branches: ['land/**'] # trunk gets the very commit that was looked at there, and is not looked at twice
+  pull_request:
+  workflow_dispatch: # by hand, for a commit that came onto trunk in another way
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # what differs from trunk is asked
+          persist-credentials: false
+      - uses: moonrepo/setup-toolchain@966619d7b96f9e64b8b672ae3e1f70dc3aeb6dfc # v0.6.5
+        with:
+          auto-install: true
+      - run: git switch -q --detach # land/… is where a landing pushes, and no branch's name in our grammar
+      - run: moon run -c 1 :check
+  race:
+    name: race
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: moonrepo/setup-toolchain@966619d7b96f9e64b8b672ae3e1f70dc3aeb6dfc # v0.6.5
+        with:
+          auto-install: true
+      - run: moon run :race
+  fuzz:
+    name: fuzz
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: moonrepo/setup-toolchain@966619d7b96f9e64b8b672ae3e1f70dc3aeb6dfc # v0.6.5
+        with:
+          auto-install: true
+      - run: moon run :fuzz
+  faults: # by far the longest where much is touched
+    name: faults ${{ matrix.part }} of 4
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # what differs from trunk is asked
+          persist-credentials: false
+      - uses: moonrepo/setup-toolchain@966619d7b96f9e64b8b672ae3e1f70dc3aeb6dfc # v0.6.5
+        with:
+          auto-install: true
+      # by hand it is for trunk, which does not differ from itself: all are planted then
+      - run: moon run :${{ github.event_name == 'workflow_dispatch' && 'faults-all' || 'faults' }} -- -part ${{ matrix.part }}/4
+  systems:
+    name: tests on ${{ matrix.system }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: macOS, os: macos-latest }
+          - { system: Windows, os: windows-latest } # what needs a POSIX sh, or signs a release, is left out there, and says so
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: moonrepo/setup-toolchain@966619d7b96f9e64b8b672ae3e1f70dc3aeb6dfc # v0.6.5
+        with:
+          auto-install: true
+      - run: scripts/fetch # no test asks the network
+        shell: bash
+      - run: go vet ./...
+      - run: go test ./...

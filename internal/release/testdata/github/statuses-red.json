@@ -1,0 +1,1 @@
+{"state": "failure", "statuses": [{"id": 1000009, "state": "failure", "description": "red elsewhere", "target_url": null, "context": "another-ci"}], "sha": "THE COMMIT", "total_count": 1}

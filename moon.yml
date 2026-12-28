@@ -1,0 +1,106 @@
+$schema: 'https://moonrepo.dev/schemas/project.json'
+
+language: 'go'
+layer: 'tool'
+
+# The tasks of develroads/roads. Two Go modules: the root (roads itself) and tools/ (the pinned dev tools).
+# Go's build and test cache is exact, so moon's is off.
+#
+#   moon run :check         what a step passes before its commit
+#   moon run :check-full    everything the gates hold, before a merge
+# Flags after -- go to the command, e.g. moon run :test -- -run '^TestName$'
+
+taskOptions:
+  cache: false
+  outputStyle: 'stream'
+  windowsShell: 'bash'
+
+tasks:
+  fmt:
+    script: |
+      set -eu
+      out=$(git ls-files -z -co --exclude-standard -- '*.go' | xargs -0 gofmt -l)
+      [ -z "$out" ] || { echo "not formatted:"; echo "$out"; exit 1; }
+      echo "fmt: every Go file formatted"
+
+  vet:
+    command: 'go vet ./...'
+
+  # -count=1: the tests run git and the hooks, which Go's test cache does not know of. No test asks the network (internal/alone): what they
+  # need of others is fetched first.
+  test:
+    script: 'scripts/fetch && go test -count=1 -timeout=30m ./... && go -C tools test -count=1 ./cmd/...'
+
+  race:
+    script: 'scripts/fetch && go test -race -count=1 -timeout=30m ./...'
+
+  # Every Fuzz* target for $ROADS_FUZZTIME (30s) at -parallel 4.
+  fuzz:
+    command: 'scripts/fuzz'
+
+  # Built and vetted, tests too, for Linux, macOS and Windows.
+  cross:
+    command: 'scripts/cross'
+
+  # Every fault of scripts/faults.list, planted one at a time in a copy, has to make a test fail. As many at a time as GOMAXPROCS says, four at most.
+  # moon run :faults-all -- grammar.go: those that hold the text.
+  faults-all:
+    command: 'scripts/faults'
+
+  # The same, with each fault's tests run whole, to their end: three things that faults-all calls caught show only so. By hand: before the first release, and
+  # after a change of tools/cmd/faults, of a TestMain, or of a test that starts its own binary (tools/cmd/faults/main.go says which three).
+  faults-whole:
+    command: 'scripts/faults -all'
+
+  # Those that what differs from trunk may touch. The others are counted, and wait for faults-all, which a release asks for.
+  faults:
+    command: 'scripts/faults -since'
+
+  # The pinned dev tools (tools/go.mod) built into .bin/.
+  tools:
+    script: |
+      set -eu
+      go -C tools build -o "$PWD/.bin/" tool
+
+  lint:
+    deps: ['tools']
+    script: |
+      set -eu
+      .bin/staticcheck ./...
+      go -C tools vet ./cmd/...
+      go mod tidy -diff
+      go -C tools mod tidy -diff
+      echo "lint: clean"
+
+  # roads, held by roads: the papers, the changesets, the branch's name.
+  docs:
+    command: 'go run . docs'
+  changes:
+    command: 'go run . changes'
+  branch:
+    command: 'go run . branch'
+
+  # A changeset: moon run :change -- [--breaking] added|changed|deprecated|removed|fixed|security|none 'TEXT'
+  change:
+    command: 'go run . change'
+    options:
+      shell: false # the text is text: no shell reads it again
+
+  # What a commit waits for (docs/numbers/hooks.md), in rounds, so that a busy minute falls on all alike. ROADS_SHELL_HOOK names a shell
+  # hook to measure beside.
+  bench:
+    command: 'scripts/bench-hooks'
+
+  # Installs the git hooks of .githooks. Once a clone.
+  hooks:
+    command: '.githooks/install'
+
+  check:
+    # Side by side; moon run -c 4 :check bounds them on a busy machine.
+    deps: ['fmt', 'vet', 'test', 'cross', 'lint', 'docs', 'changes', 'branch']
+
+  # Everything the gates hold, of the planted faults those that the branch may touch.
+  check-full:
+    deps: ['check', 'race', 'fuzz', 'faults']
+    options:
+      runDepsInParallel: false

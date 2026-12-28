@@ -1,0 +1,47 @@
+# What a landing asks of a commit, by GitHub: the gates that "land" in roads.json names, and the tests on the other systems.
+# roads writes this file (roads sync), the actions pinned by commit. It runs nothing before it is on GitHub.
+name: check
+
+on:
+  push:
+    branches: ['land/**'] # trunk gets the very commit that was looked at there, and is not looked at twice
+  pull_request:
+  workflow_dispatch: # by hand, for a commit that came onto trunk in another way
+
+permissions:
+  contents: read
+
+# Modules of this repository's owner may be private: Go asks GitHub for them itself, and tells no proxy and no checksum log their names.
+env:
+  GOPRIVATE: '@PRIVATE@'
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # what differs from trunk is asked
+          persist-credentials: false
+@SETUP@
+      - run: go tool -modfile=tools/roads/go.mod roads changes
+@GATES@
+  systems:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+@SETUP@
+      - run: go vet ./...
+      - run: go test ./...

@@ -1,0 +1,18 @@
+name: A proposal
+description: New API or behaviour, before anybody builds it
+labels: [needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: An accepted proposal comes before new API or behaviour, so that nobody's work is thrown away. docs/declined, where there is one, has what was asked before.
+  - type: textarea
+    id: need
+    attributes: { label: 'What could you not do?', description: 'Seen, and not imagined: the program you were writing, and where it stopped' }
+    validations: { required: true }
+  - type: textarea
+    id: now
+    attributes: { label: 'What do you do instead today?' }
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes: { label: What would help, description: 'The call you wished to write, if you know it' }
