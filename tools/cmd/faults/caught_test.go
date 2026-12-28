@@ -430,10 +430,10 @@ func TestFresh(t *testing.T) {
 			t.Errorf("%s: not made anew", name)
 		}
 	}
-	was, err := os.Stat(dir + "/a")
-	must(err)
+	long := time.Unix(1e9, 0) // a file made anew has the time of now; its number on the disk may be that of the one before it
+	must(os.Chtimes(dir+"/a/b", long, long))
 	must(fresh(clean, dir))
-	if is, err := os.Stat(dir + "/a"); err != nil || !os.SameFile(was, is) {
+	if is, err := os.Stat(dir + "/a/b"); err != nil || !is.ModTime().Equal(long) {
 		t.Error("one that is as it was is made anew")
 	}
 }

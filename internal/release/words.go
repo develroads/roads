@@ -70,7 +70,7 @@ func wording(ps *Problems, s *squashed, steps []step, ours map[string]bool, bran
 		if len(real) == 0 {
 			real = steps
 		}
-		s.message, s.draft = drafted(real, branch, append(slices.Clone(foot), credits...)), true
+		s.message, s.draft = drafted(real, branch, foot, credits), true
 	}
 	s.message = stripped(s.message)
 	if s.draft {
@@ -141,8 +141,15 @@ func reference(footer string) string {
 	return m.Refs[0].String()
 }
 
-// drafted is a message of several: the subject of the first that is what the branch says it is, what each did and why, and all footers.
-func drafted(steps []step, branch string, foot []string) string {
+// footer is whether a line may stand among footers: any other makes prose of the whole paragraph.
+func footer(line string) bool {
+	m, _ := grammar.Commit([]byte("x\n\n"+line), grammar.Rules{Contributor: true})
+	return len(m.Footers) > 0
+}
+
+// drafted is a message of several: the subject of the first that is what the branch says it is, what each did and why, and all footers. A credit
+// that is none, such as a sentence, stands above them.
+func drafted(steps []step, branch string, foot, credits []string) string {
 	typ, _, _ := strings.Cut(branch, "/")
 	first := max(0, slices.IndexFunc(steps, func(s step) bool { return s.m.Type == typ }))
 	head := steps[first]
@@ -165,8 +172,19 @@ func drafted(steps []step, branch string, foot []string) string {
 			b.WriteString("\n" + body + "\n")
 		}
 	}
-	if len(foot) > 0 {
-		b.WriteString("\n" + strings.Join(foot, "\n") + "\n")
+	foot = slices.Clone(foot)
+	var said []string
+	for _, c := range credits {
+		if footer(c) {
+			foot = append(foot, c)
+		} else {
+			said = append(said, c)
+		}
+	}
+	for _, last := range [][]string{said, foot} {
+		if len(last) > 0 {
+			b.WriteString("\n" + strings.Join(last, "\n") + "\n")
+		}
 	}
 	return b.String()
 }

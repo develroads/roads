@@ -20,7 +20,7 @@ at=${at:-.}
 
 files=
 w=internal/setup/files # built in as they are
-for f in go.mod go.sum .prototools *.go internal/*/*.go $w/* $w/.[cg]*/* $w/.p* $w/.github/*/* $w/docs/*/*; do
+for f in go.mod go.sum .prototools *.go internal/*/*.go $w/* $w/.[cg]*/* $w/.github/*/* $w/docs/*/*; do
   case $f in *_test.go) continue ;; esac
   [ ! -f "$f" ] || files="$files $f"
 done

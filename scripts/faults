@@ -16,6 +16,7 @@ while :; do
     *) break ;;
   esac
 done
+scripts/fetch # no test asks the network
 mkdir -p .bin
 go -C tools build -o "$PWD/.bin/faults" ./cmd/faults
 exec .bin/faults $flags scripts/faults.list "$@"

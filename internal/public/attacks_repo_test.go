@@ -323,7 +323,10 @@ func TestBuildCase(t *testing.T) {
 	}
 	o := l.order()
 	o.From, o.Dir = l.git(l.priv, "commit-tree", "-m", "x", strings.TrimSpace(string(tree))), l.top+"/two"
+	l.put(l.top+"/case", "[core]\n\tignoreCase = true\n") // as git sets it by itself on a Mac and on Windows
+	t.Setenv("GIT_CONFIG_GLOBAL", l.top+"/case")
 	b, ps = l.repo(l.priv).Build(o)
+	t.Setenv("GIT_CONFIG_GLOBAL", os.DevNull)
 	wants(t, "Docs beside docs", ps)
 	if got := l.git(o.Dir, "ls-tree", "-r", "--name-only", b.Commit); got != "Docs/ideas.md\nREADME.md\ndocs/guide.md\nrun" {
 		t.Error(got)
@@ -548,6 +551,7 @@ esac
 `)
 	t.Setenv("PATH", l.top+"/bin:"+os.Getenv("PATH"))
 	t.Setenv("GOFLAGS", "-mod=vendor")
+	t.Setenv("GOWORK", l.top+"/go.work") // off already where a gate runs this
 	t.Setenv("SUM", sum)
 	dir := l.top + "/kept/all"
 	l.put(dir+"/0", "x")

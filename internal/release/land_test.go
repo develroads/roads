@@ -1444,6 +1444,32 @@ func TestLandAgain(t *testing.T) {
 	}
 }
 
+// TestLandAgainSame: one commit that lands in the second it was made in is the very same on trunk. What is built on it is no less told that it was
+// taken back. TestLandAgain comes to that by chance alone.
+func TestLandAgainSame(t *testing.T) {
+	l := lab.New(t)
+	quick(t)
+	gated(l, "true")
+	alone(l)
+	branched(l, bye, "Bye", said)
+	tip := l.Git("rev-parse", bye)
+	l.Git("merge", "-q", "--ff-only", bye)
+	l.Put(".git/roads/landed", "\n"+tip+" "+tip+" "+bye+"\n")
+	l.Git("revert", "--no-edit", tip)
+	const again = "feat/ui/0001-again"
+	dir := l.Dir + "-wt/again"
+	l.Git("worktree", "add", "-q", "-b", again, dir, tip)
+	adds(l, dir, "Mend", "feat(ui): mend it\n\nSpec: 0001")
+	was := l.Git("rev-parse", "trunk")
+	d, ps := land(l, again, "")
+	if wants(t, "the same commit", ps, tip[:12]+", and trunk has not all of that now: it was taken back, or changed since"); d.Landed || l.Git("rev-parse", "trunk") != was {
+		t.Errorf("%+v", d)
+	}
+	if s := words(ps); !strings.Contains(s, "to land it again: git rebase --onto trunk "+l.Git("rev-parse", tip+"~1")[:12]) {
+		t.Error(s)
+	}
+}
+
 // TestLandQuoted: a command that is told is one that a shell takes as it is meant.
 func TestLandQuoted(t *testing.T) {
 	words := []string{"a", "a b", "it's", "$(touch x);y", "", "-a", "é", "a\nb", "`x`", "*", "~", "#a", "a/b.c-d_e@f:g=h+i%j,k"}
@@ -2146,6 +2172,8 @@ func FuzzDraft(f *testing.F) {
 	f.Add("0", "0\nSpeC 0\n 00000", false)
 	f.Add("", "\n\n0:", false)
 	f.Add("Merge x", "\r\n\r\nSpec: 1\nSpec: 0001", true)
+	f.Add("fix(ui): a\n\nWhy.\n\nFixes: #7", "fix(ui): b\n\nWhy.\n\n🤖 Generated with [a tool](https://example.com)\n\nCo-authored-by: X <x@example.com>\n", true)
+	f.Add("0\n\n0:", "0\n\n!Co-Authored-by:", true)
 	conf := config.Config{Scopes: []string{"ui"}}
 	f.Fuzz(func(t *testing.T, a, b string, guest bool) {
 		var steps []step

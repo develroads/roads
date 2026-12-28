@@ -74,7 +74,7 @@ func TestPublicCommands(t *testing.T) {
 
 	t.Chdir(top + "/pub")
 	must(t, "git", "remote", "add", "origin", top+"/kite.git")
-	says(t, 0, "", "public leaks", "leaks: 1 commits, 2 files, 0 tags, 1 private names looked for: 0 finds, in ", filepath.FromSlash("/pub\n"), "!not known")
+	says(t, 0, "", "public leaks", "leaks: 1 commits, 2 files, 0 tags, 1 private names looked for: 0 finds, in "+shown(t, ".")+"\n", "!not known")
 	says(t, 0, "", "public addresses", "1+some-body@users.noreply.github.com: may be public, 2 times, first in commit ", "Origin's pull requests were not asked: --remote does\n", hideMail)
 	if code, out, errOut := roads("", "public", "addresses", "--remote"); code != 0 || errOut != "== this asks origin\n" || !strings.Contains(out, hideMail) || strings.Contains(out, "--remote does") {
 		t.Errorf("%d\n%s%s", code, out, errOut)
@@ -109,7 +109,7 @@ func TestPublicCommands(t *testing.T) {
 	must(t, "git", "commit", "-qm", "fix: x")
 	secret = true
 	says(t, 1, "", "public leaks HEAD", "name: a.md:2: kestrel x2\n    a private name, names.txt:1, in ", "address: a.md:2: a@b.example\n", "name: kestrel.md: kestrel\n    a private name, names.txt:1, in the file's name, in ",
-		"image: a.png\n    a picture, and what else is in its file: a person has to look, 587be6b4c3f93f93c489c0111bba5596147a26cb, in ", "secret: ", "a secret, by gitleaks: some-key", " finds, in "+real(t, "."), "!\x1b")
+		"image: a.png\n    a picture, and what else is in its file: a person has to look, 587be6b4c3f93f93c489c0111bba5596147a26cb, in ", "secret: ", "a secret, by gitleaks: some-key", " finds, in "+shown(t, "."), "!\x1b")
 	says(t, 1, "", "public addresses trunk", "t@example.com: may NOT be public, 2 times", "public addresses: refused")
 	must(t, "git", "push", "-q", "origin", "trunk:refs/pull/3/merge")
 	says(t, 1, "", "public addresses "+head[:12]+" --remote", "t@example.com: may NOT be public, 2 times, first in pull request 3, commit ", "can be fetched from origin")
@@ -170,6 +170,20 @@ func real(t *testing.T, dir string) string {
 	}
 	if err != nil {
 		t.Fatal(err)
+	}
+	return dir
+}
+
+// shown is a directory as a person reads it: from ~ where it is in the home directory, as a temporary one is on Windows.
+func shown(t *testing.T, dir string) string {
+	t.Helper()
+	dir = real(t, dir)
+	if home, err := os.UserHomeDir(); err == nil {
+		if home, err = filepath.EvalSymlinks(home); err == nil {
+			if rel, err := filepath.Rel(home, dir); err == nil && filepath.IsLocal(rel) {
+				return "~/" + filepath.ToSlash(rel)
+			}
+		}
 	}
 	return dir
 }

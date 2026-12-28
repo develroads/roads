@@ -6,4 +6,4 @@ go -C tools mod download
 at=$(sed -n 's/.*leaksModule *= *"\(.*\)"$/\1/p' internal/public/secrets.go)
 v=$(sed -n 's/.*leaksVersion *= *"\(.*\)"$/\1/p' internal/public/secrets.go)
 [ -n "$at" ] && [ -n "$v" ] || { echo "fetch: internal/public/secrets.go names no gitleaks" >&2; exit 1; }
-[ -f "$(go env GOMODCACHE)/cache/download/$at/@v/$v.zip" ] || (cd / && go run "$at@$v" version >/dev/null)
+[ -f "$(go env GOMODCACHE)/cache/download/$at/@v/$v.zip" ] || (go=$(go env GOROOT)/bin/go && cd / && "$go" run "$at@$v" version >/dev/null) # by its own path: a version manager's go may know no version out there

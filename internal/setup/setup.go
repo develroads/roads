@@ -45,6 +45,10 @@ const (
 // exclude says which files of a private repository stay private (docs/going-public.md): which they are, only the repository knows.
 const exclude = ".public-exclude"
 
+// excludes is how that file begins. It stands in no file of files: a public repository is built without any file of that name, and this one was.
+const excludes = "# What stays private when this repository goes public (roads public build): a file or a directory/ a line, and each has to be there.\n" +
+	"# Private names never stand here: they are in lists outside every repository, by default in ~/.config/roads/private.\n"
+
 // begun are the files that roads only begins: from then on they are the repository's.
 var begun = []string{config.Name, "go.mod", "CHANGELOG.md", exclude, tools, pin, "tools/roads/go.sum"}
 
@@ -309,6 +313,7 @@ func (m *maker) texts() map[string]string {
 	}
 	all["go.mod"] = "module " + m.conf.Module + "\n\ngo 1.27\n"
 	all[tools] = "module " + m.conf.Module + "/tools\n\ngo 1.27\n"
+	all[exclude] = excludes
 	if m.Sync {
 		for _, f := range begun {
 			delete(all, f)

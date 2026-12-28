@@ -2153,8 +2153,6 @@ file .githooks/roads . Stale|Sources
 + $w/*
 - $w/.github/*/*
 + 
--  $w/.p*
-+ 
 - $w/docs/*/*
 + 
 - [ "$now" != "$was" ]
@@ -3980,3 +3978,13 @@ file SECURITY.md ./internal/setup TestOwn
 file internal/setup/files/.github/ISSUE_TEMPLATE/fault.yml ./internal/setup TestOwn
 - One problem each.
 + One problem.
+
+file internal/setup/setup.go ./internal/setup TestEmpty
+- 	all[exclude] = excludes
++ 
+
+file internal/release/words.go ./internal/release FuzzDraft
+- 		if footer(c) {
++ 		if true {
+- 	for _, last := range [][]string{said, foot} {
++ 	for _, last := range [][]string{foot, said} {

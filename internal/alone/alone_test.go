@@ -46,6 +46,7 @@ func TestShut(t *testing.T) {
 	t.Setenv("GIT_DIR", "/nowhere")
 	t.Setenv("GIT_SSH_COMMAND", "ssh")
 	t.Setenv("GOPROXY", "direct")
+	t.Setenv("GONOPROXY", "alone.invalid") // set to none already where a gate runs this
 	t.Setenv("ROADS_X", "x")
 	t.Setenv("SSH_AUTH_SOCK", "x")
 	Free(t)
