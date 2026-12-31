@@ -301,7 +301,7 @@ func TestOld(t *testing.T) {
 	if s := get(t, "roads.json"); !strings.Contains(s, `"github.com/example/old/v2"`) || !strings.Contains(s, `["moon", "run", ":check-full"]`) {
 		t.Error(s)
 	}
-	if s := get(t, ".github/workflows/check.yml"); !strings.Contains(s, "      - run: moon run :check-full\n") || !strings.Contains(s, "moonrepo/setup-toolchain@") || strings.Contains(s, "actions/setup-go") {
+	if s := get(t, ".github/workflows/check.yml"); !strings.Contains(s, "      - run: moon run :check-full\n") || !strings.Contains(s, "titon/setup-toolchain@") || strings.Contains(s, "actions/setup-go") {
 		t.Error(s)
 	}
 	if s := strings.Join(d.Notes, "\n"); !strings.Contains(s, "git branch -m main trunk") || !strings.Contains(s, "README.md, LICENSE") || !strings.Contains(s, "one scope, repo") || !strings.Contains(s, "nothing is switched on") {

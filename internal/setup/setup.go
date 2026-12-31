@@ -349,7 +349,7 @@ func (m *maker) gates() (steps, setup string) {
 		steps += "      - run: " + string(line) + "\n"
 	}
 	if moon {
-		return steps, `      - uses: moonrepo/setup-toolchain@966619d7b96f9e64b8b672ae3e1f70dc3aeb6dfc # v0.6.5
+		return steps, `      - uses: titon/setup-toolchain@966619d7b96f9e64b8b672ae3e1f70dc3aeb6dfc # v0.6.5
         with:
           auto-install: true
 `

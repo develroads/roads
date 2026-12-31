@@ -1,4 +1,6 @@
 $schema: 'https://moonrepo.dev/schemas/toolchains.json'
 
 # The version is .prototools' (go = "1.27.5").
-go: {}
+go:
+  # moon 2.6.5 looks for it at ghcr.io/moonrepo, which has nothing any more: the project is titon now. It is the same file.
+  plugin: 'registry://ghcr.io/titon/go_toolchain:1.5.3'
